@@ -1,0 +1,114 @@
+{% comment %}
+  MB EXIM Jewellery — Editorial Split Storytelling Section
+{% endcomment %}
+
+<section class="editorial-split section-spacing" data-section-id="{{ section.id }}">
+  <div class="container">
+    <div class="editorial-split__grid" style="{% if section.settings.layout_order == 'media_right' %}direction: rtl;{% endif %}">
+      <!-- Media Side -->
+      <div class="editorial-split__media" style="direction: ltr;">
+        {%- if section.settings.image != blank -%}
+          <img
+            src="{{ section.settings.image | image_url: width: 1200 }}"
+            alt="{{ section.settings.heading | escape }}"
+            loading="lazy"
+            width="1200"
+            height="1400"
+          >
+        {%- else -%}
+          <div style="height: 480px; background: linear-gradient(135deg, #2D2522, #181514); display: flex; align-items: center; justify-content: center; color: var(--color-accent-gold);">
+            {% render 'icon-pack', icon: 'gem' %}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Text & Story Content Side -->
+      <div class="editorial-split__content" style="direction: ltr;">
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="section-eyebrow">{{ section.settings.eyebrow }}</span>
+        {%- endif -%}
+
+        <h2 class="section-title" style="margin-bottom: 20px;">{{ section.settings.heading }}</h2>
+
+        {%- if section.settings.quote != blank -%}
+          <blockquote class="editorial-split__quote">
+            "{{ section.settings.quote }}"
+          </blockquote>
+        {%- endif -%}
+
+        <div style="color: var(--color-text-secondary); line-height: 1.7; margin-bottom: 28px; font-size: 0.96rem;">
+          {{ section.settings.text }}
+        </div>
+
+        {%- if section.settings.button_text != blank -%}
+          <a href="{{ section.settings.button_link | default: routes.root_url | append: 'pages/about' }}" class="btn btn--primary">
+            {{ section.settings.button_text }}
+          </a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Editorial Split",
+  "settings": [
+    {
+      "type": "image_picker",
+      "id": "image",
+      "label": "Editorial Image"
+    },
+    {
+      "type": "select",
+      "id": "layout_order",
+      "label": "Image Position",
+      "options": [
+        { "value": "media_left", "label": "Image on Left" },
+        { "value": "media_right", "label": "Image on Right" }
+      ],
+      "default": "media_left"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "OUR PHILOSOPHY"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Tradition, Reimagined"
+    },
+    {
+      "type": "textarea",
+      "id": "quote",
+      "label": "Featured Quote",
+      "default": "Every jewel at MB EXIM is sculpted to celebrate the sovereign grace of the Indian woman."
+    },
+    {
+      "type": "richtext",
+      "id": "text",
+      "label": "Story Content",
+      "default": "<p>Rooted in centuries-old royal craftsmanship, MB EXIM Jewellers bridges classical Mughal, Rajasthani, and South Indian temple designs with the effortless sophistication demanded by modern celebrations.</p><p>From hand-set Polki stones to masterfully engraved antique gold finishes, each creation carries a signature lineage of perfection and authentic passion.</p>"
+    },
+    {
+      "type": "text",
+      "id": "button_text",
+      "label": "Button Label",
+      "default": "Explore Our Heritage"
+    },
+    {
+      "type": "url",
+      "id": "button_link",
+      "label": "Button URL"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Editorial Split"
+    }
+  ]
+}
+{% endschema %}

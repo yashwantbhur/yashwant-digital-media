@@ -1,0 +1,29 @@
+# Environment variables & secrets (NEVER COMMIT)
+.env
+.env.local
+.env.production
+.env*.local
+
+# Database & Lead Data Storage
+data/
+data/leads.json
+leads/
+
+# Dependencies & Build Artefacts
+node_modules/
+dist/
+build/
+*.zip
+
+# Vercel & Deployment
+.vercel
+.vercel/
+scratch/
+*.zip
+
+# System & Editor files
+.DS_Store
+Thumbs.db
+*.log
+.vscode/
+.idea/

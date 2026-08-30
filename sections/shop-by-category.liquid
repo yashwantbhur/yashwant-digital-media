@@ -1,0 +1,116 @@
+{% comment %}
+  MB EXIM Jewellery — Shop By Category Grid
+{% endcomment %}
+
+<section class="shop-by-category section-spacing" data-section-id="{{ section.id }}">
+  <div class="container">
+    <div class="section-header">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="section-eyebrow">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+      <h2 class="section-title">{{ section.settings.heading }}</h2>
+      {%- if section.settings.subheading != blank -%}
+        <p class="section-subtext">{{ section.settings.subheading }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="category-grid">
+      {%- for block in section.blocks -%}
+        <a
+          href="{{ block.settings.link | default: routes.all_products_collection_url }}"
+          class="category-card"
+          {{ block.shopify_attributes }}
+        >
+          <div class="category-card__image-wrap">
+            {%- if block.settings.image != blank -%}
+              <img
+                src="{{ block.settings.image | image_url: width: 600 }}"
+                alt="{{ block.settings.title | escape }}"
+                loading="lazy"
+                width="600"
+                height="720"
+              >
+            {%- else -%}
+              <div style="position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; background-color: var(--color-bg-secondary); color: var(--color-accent-gold-dark);">
+                {% render 'icon-pack', icon: 'gem' %}
+              </div>
+            {%- endif -%}
+          </div>
+          <h3 class="category-card__title">{{ block.settings.title }}</h3>
+          {%- if block.settings.subtitle != blank -%}
+            <span class="category-card__count">{{ block.settings.subtitle }}</span>
+          {%- endif -%}
+        </a>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Shop By Category",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "CURATED DISCIPLINES"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Shop by Category"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Explore signature handcrafted categories created for regal elegance."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "category_item",
+      "name": "Category Item",
+      "settings": [
+        {
+          "type": "image_picker",
+          "id": "image",
+          "label": "Category Image"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Category Title",
+          "default": "Necklaces"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle / Tag",
+          "default": "Chokers & Haar"
+        },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Category Link"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Shop By Category",
+      "blocks": [
+        { "type": "category_item", "settings": { "title": "Necklaces", "subtitle": "Chokers & Haar" } },
+        { "type": "category_item", "settings": { "title": "Earrings", "subtitle": "Jhumkas & Chandbalis" } },
+        { "type": "category_item", "settings": { "title": "Bangles & Kadas", "subtitle": "Antique & Polki" } },
+        { "type": "category_item", "settings": { "title": "Bracelets", "subtitle": "Modern & Heritage" } },
+        { "type": "category_item", "settings": { "title": "Rings", "subtitle": "Solitaires & Statement" } },
+        { "type": "category_item", "settings": { "title": "Bridal Sets", "subtitle": "Complete Ensembles" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

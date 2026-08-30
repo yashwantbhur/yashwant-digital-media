@@ -1,0 +1,114 @@
+{% comment %}
+  MB EXIM Jewellery — Why Choose MB EXIM Pillars
+{% endcomment %}
+
+<section class="why-choose-us section-spacing" data-section-id="{{ section.id }}" style="background-color: var(--color-bg-secondary);">
+  <div class="container">
+    <div class="section-header">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="section-eyebrow">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+      <h2 class="section-title">{{ section.settings.heading }}</h2>
+      {%- if section.settings.subheading != blank -%}
+        <p class="section-subtext">{{ section.settings.subheading }}</p>
+      {%- endif -%}
+    </div>
+
+    <div class="pillars-grid" style="display: grid; grid-template-columns: repeat(1, 1fr); gap: 24px;">
+      {%- for block in section.blocks -%}
+        <div class="pillar-card" {{ block.shopify_attributes }} style="background-color: var(--color-bg-surface); padding: clamp(24px, 3vw, 36px); border-radius: var(--radius-sm); border: 1px solid var(--color-border); box-shadow: var(--shadow-subtle);">
+          <div style="width: 48px; height: 48px; border-radius: var(--radius-full); background: var(--color-accent-gold-light); display: flex; align-items: center; justify-content: center; color: var(--color-accent-gold-dark); margin-bottom: 16px;">
+            {% render 'icon-pack', icon: block.settings.icon %}
+          </div>
+          <h3 style="font-family: var(--font-heading); font-size: 1.25rem; font-weight: 600; margin-bottom: 8px;">{{ block.settings.title }}</h3>
+          <p style="font-size: 0.88rem; color: var(--color-text-secondary); line-height: 1.6; margin: 0;">{{ block.settings.description }}</p>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<style>
+  @media (min-width: 640px) {
+    .pillars-grid {
+      grid-template-columns: repeat(2, 1fr) !important;
+    }
+  }
+  @media (min-width: 1024px) {
+    .pillars-grid {
+      grid-template-columns: repeat(3, 1fr) !important;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Why Choose Us",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "THE MB EXIM PROMISE"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Why Discerning Patrons Choose Us"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Uncompromising standards in design integrity, gemstone curation, and white-glove client concierge."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pillar",
+      "name": "Pillar Card",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "gem", "label": "Gem / Diamond" },
+            { "value": "shield", "label": "Shield / Hallmark" },
+            { "value": "truck", "label": "Truck / Delivery" },
+            { "value": "support", "label": "Concierge Support" },
+            { "value": "exchange", "label": "Exchange / Care" }
+          ],
+          "default": "gem"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Pillar Title",
+          "default": "Curated Royal Artistry"
+        },
+        {
+          "type": "textarea",
+          "id": "description",
+          "label": "Description",
+          "default": "Every creation is sculpted by generational artisans drawing inspiration from historic Indian dynasties."
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Why Choose Us",
+      "blocks": [
+        { "type": "pillar", "settings": { "icon": "gem", "title": "Bespoke Royal Finishes", "description": "Handcrafted with high-grade micron gold polishing and hand-set uncut Polki." } },
+        { "type": "pillar", "settings": { "icon": "shield", "title": "100% Certified Hallmark", "description": "Every single piece is rigorously inspected and verified for genuine authenticity." } },
+        { "type": "pillar", "settings": { "icon": "truck", "title": "Tamper-Proof Insured Box", "description": "Shipped in luxury velvet boxes with full transit insurance straight to your door." } },
+        { "type": "pillar", "settings": { "icon": "exchange", "title": "7-Day Easy Exchange", "description": "Shop with complete peace of mind with our transparent exchange guarantee." } },
+        { "type": "pillar", "settings": { "icon": "support", "title": "Personal Styling Concierge", "description": "Direct WhatsApp assistance with our jewellery specialists for custom curation." } },
+        { "type": "pillar", "settings": { "icon": "gem", "title": "Ethical Sourcing", "description": "Committed to sustainable, conflict-free gemstones and responsible craft practices." } }
+      ]
+    }
+  ]
+}
+{% endschema %}

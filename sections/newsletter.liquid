@@ -1,0 +1,82 @@
+{% comment %}
+  MB EXIM Jewellery — Premium Newsletter Section
+{% endcomment %}
+
+<section class="newsletter-section section-spacing" data-section-id="{{ section.id }}" style="background-color: #181514; color: #FAF7F2; text-align: center;">
+  <div class="container container--narrow">
+    <div class="newsletter-inner" style="max-width: 620px; margin: 0 auto;">
+      {%- if section.settings.eyebrow != blank -%}
+        <span class="section-eyebrow" style="color: var(--color-accent-gold);">{{ section.settings.eyebrow }}</span>
+      {%- endif -%}
+
+      <h2 style="font-family: var(--font-heading); font-size: clamp(1.8rem, 3.5vw, 2.6rem); color: #FAF7F2; margin-bottom: 12px;">
+        {{ section.settings.heading }}
+      </h2>
+
+      {%- if section.settings.subheading != blank -%}
+        <p style="color: rgba(250, 247, 242, 0.8); font-size: 0.95rem; line-height: 1.6; margin-bottom: 28px;">
+          {{ section.settings.subheading }}
+        </p>
+      {%- endif -%}
+
+      {%- form 'customer', class: 'newsletter-form' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        {%- if form.posted_successfully? -%}
+          <div style="background-color: rgba(46, 125, 50, 0.2); border: 1px solid #2E7D32; color: #A5D6A7; padding: 14px; border-radius: var(--radius-xs); font-size: 0.9rem;">
+            {{ 'general.newsletter_form.confirmation' | t }}
+          </div>
+        {%- else -%}
+          <div style="display: flex; gap: 8px; flex-wrap: wrap; justify-content: center;">
+            <input
+              type="email"
+              name="contact[email]"
+              id="NewsletterEmail-{{ section.id }}"
+              class="form-input"
+              value="{{ form.email }}"
+              placeholder="{{ 'general.newsletter_form.email_placeholder' | t }}"
+              required
+              style="flex: 1; min-width: 260px; background-color: rgba(255, 255, 255, 0.08); border-color: rgba(197, 168, 128, 0.3); color: #FFFFFF; font-size: 0.95rem;"
+            >
+            <button type="submit" class="btn btn--gold btn--lg" style="letter-spacing: 0.08em;">
+              {{ 'general.newsletter_form.submit' | t }}
+            </button>
+          </div>
+          <p style="font-size: 0.72rem; color: rgba(250, 247, 242, 0.5); margin-top: 14px;">
+            {{ 'general.newsletter_form.privacy_notice' | t }}
+          </p>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "settings": [
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "PRIVATE CIRCLE"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Stay in the Loop"
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Subheading",
+      "default": "Receive private invites to new royal bridal collection launches, styling secrets, and member-only previews."
+    }
+  ],
+  "presets": [
+    {
+      "name": "Newsletter"
+    }
+  ]
+}
+{% endschema %}

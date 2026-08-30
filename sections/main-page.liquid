@@ -1,0 +1,24 @@
+{% comment %}
+  MB EXIM Jewellery — Standard Page Template Section
+{% endcomment %}
+
+<div class="page-standard section-spacing--compact">
+  <div class="container container--narrow">
+    {% render 'breadcrumbs' %}
+
+    <div class="section-header" style="margin-top: 16px;">
+      <h1 class="section-title">{{ page.title }}</h1>
+    </div>
+
+    <div class="rte" style="background: var(--color-bg-surface); padding: clamp(24px, 4vw, 48px); border-radius: var(--radius-sm); border: 1px solid var(--color-border); line-height: 1.8; color: var(--color-text-secondary);">
+      {{ page.content }}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Page Content",
+  "settings": []
+}
+{% endschema %}

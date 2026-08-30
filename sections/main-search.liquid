@@ -1,0 +1,80 @@
+{% comment %}
+  MB EXIM Jewellery — Full Search Results Page Template
+{% endcomment %}
+
+{%- paginate search.results by 16 -%}
+  <div class="search-page section-spacing--compact">
+    <div class="container">
+      {% render 'breadcrumbs' %}
+
+      <div class="section-header" style="max-width: 640px;">
+        <span class="section-eyebrow">Search Results</span>
+        <h1 class="section-title">
+          {%- if search.performed -%}
+            {{ 'templates.search.results_with_count' | t: count: search.results_count, terms: search.terms }}
+          {%- else -%}
+            {{ 'templates.search.title' | t }}
+          {%- endif -%}
+        </h1>
+
+        <!-- Search Bar -->
+        <form action="{{ routes.search_url }}" method="get" style="position: relative; margin-top: 24px;">
+          <input
+            type="search"
+            name="q"
+            value="{{ search.terms | escape }}"
+            placeholder="{{ 'sections.header.search_placeholder' | t }}"
+            class="form-input"
+            style="padding: 14px 44px 14px 18px; font-size: 1rem;"
+          >
+          <button type="submit" style="position: absolute; right: 14px; top: 50%; transform: translateY(-50%); color: var(--color-text-secondary);" aria-label="{{ 'general.accessibility.search' | t }}">
+            {% render 'icon-pack', icon: 'search' %}
+          </button>
+        </form>
+      </div>
+
+      {%- if search.performed -%}
+        {%- if search.results.size > 0 -%}
+          <div class="product-grid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: clamp(12px, 2vw, 24px); margin-top: 36px;">
+            {%- for item in search.results -%}
+              {%- if item.object_type == 'product' -%}
+                <div class="product-grid__item">
+                  {% render 'product-card', product: item, aspect_ratio: 'portrait' %}
+                </div>
+              {%- endif -%}
+            {%- endfor -%}
+          </div>
+
+          {% render 'pagination', paginate: paginate %}
+        {%- else -%}
+          <div class="search-empty" style="text-align: center; padding: 64px 20px; background: var(--color-bg-surface); border: 1px solid var(--color-border); border-radius: var(--radius-sm); margin-top: 24px;">
+            <p style="color: var(--color-text-secondary); margin-bottom: 24px;">{{ 'templates.search.no_results' | t: terms: search.terms }}</p>
+            <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary btn--sm">
+              {{ 'sections.cart.explore_collections' | t }}
+            </a>
+          </div>
+        {%- endif -%}
+      {%- endif -%}
+    </div>
+  </div>
+{%- endpaginate -%}
+
+<style>
+  @media (min-width: 768px) {
+    .product-grid {
+      grid-template-columns: repeat(3, 1fr) !important;
+    }
+  }
+  @media (min-width: 1024px) {
+    .product-grid {
+      grid-template-columns: repeat(4, 1fr) !important;
+    }
+  }
+</style>
+
+{% schema %}
+{
+  "name": "Search Page",
+  "settings": []
+}
+{% endschema %}

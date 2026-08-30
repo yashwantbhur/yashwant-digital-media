@@ -1,0 +1,327 @@
+{% comment %}
+  MB EXIM Jewellery — Premium Product Detail Page (PDP)
+{% endcomment %}
+
+{%- liquid
+  assign current_variant = product.selected_or_first_available_variant
+  assign featured_media = current_variant.featured_media | default: product.featured_media
+  assign on_sale = false
+  if current_variant.compare_at_price > current_variant.price
+    assign on_sale = true
+  endif
+-%}
+
+<div class="product-page section-spacing--compact" data-section-id="{{ section.id }}" data-product-id="{{ product.id }}">
+  <div class="container">
+    {% render 'breadcrumbs' %}
+
+    <div class="product-main__grid" style="margin-top: 16px;">
+      <!-- Column 1: Media Gallery -->
+      <div class="product-gallery">
+        <div class="product-gallery__featured js-product-main-media" data-media-id="{{ featured_media.id }}">
+          {%- if featured_media != blank -%}
+            <img
+              src="{{ featured_media | image_url: width: 1200 }}"
+              alt="{{ featured_media.alt | default: product.title | escape }}"
+              class="js-gallery-main-img"
+              width="1200"
+              height="1500"
+            >
+          {%- else -%}
+            {{ 'product-1' | placeholder_svg_tag: 'product-gallery__placeholder' }}
+          {%- endif -%}
+
+          <button type="button" class="btn-gallery-zoom js-gallery-zoom-trigger" aria-label="Zoom Image" style="position: absolute; bottom: 16px; right: 16px; width: 40px; height: 40px; border-radius: var(--radius-full); background: rgba(255,255,255,0.9); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-subtle);">
+            {% render 'icon-pack', icon: 'zoom' %}
+          </button>
+        </div>
+
+        {%- if product.media.size > 1 -%}
+          <div class="product-gallery__thumbs js-gallery-thumbnails">
+            {%- for media in product.media -%}
+              <button
+                type="button"
+                class="product-gallery__thumb-btn {% if forloop.first %}is-active{% endif %} js-gallery-thumb"
+                data-target-src="{{ media | image_url: width: 1200 }}"
+                data-media-id="{{ media.id }}"
+                aria-label="Thumbnail {{ forloop.index }}"
+              >
+                <img
+                  src="{{ media | image_url: width: 160 }}"
+                  alt="{{ media.alt | default: product.title | escape }}"
+                  loading="lazy"
+                  width="160"
+                  height="196"
+                >
+              </button>
+            {%- endfor -%}
+          </div>
+        {%- endif -%}
+      </div>
+
+      <!-- Column 2: Product Information & Purchase CTAs -->
+      <div class="product-info">
+        {%- if product.vendor != blank -%}
+          <span class="product-info__vendor">{{ product.vendor }}</span>
+        {%- endif -%}
+
+        <h1 class="product-info__title">{{ product.title }}</h1>
+
+        <!-- Rating & SKU -->
+        <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px;">
+          <div class="product-card__rating">
+            {%- for i in (1..5) -%}
+              {% render 'icon-pack', icon: 'star' %}
+            {%- endfor -%}
+            <span style="font-size: 0.8rem; color: var(--color-text-secondary); margin-left: 4px;">4.9 (48 Verified Reviews)</span>
+          </div>
+
+          {%- if current_variant.sku != blank -%}
+            <span style="font-size: 0.75rem; color: var(--color-text-muted);">{{ 'products.product.sku' | t: sku: current_variant.sku }}</span>
+          {%- endif -%}
+        </div>
+
+        <!-- Price Display -->
+        <div class="product-info__price-row">
+          <span class="product-info__price js-product-price">{{ current_variant.price | money }}</span>
+
+          {%- if on_sale -%}
+            <s class="product-info__compare-price js-product-compare-price">{{ current_variant.compare_at_price | money }}</s>
+            <span class="badge badge--sale js-product-discount-tag">
+              Save {{ current_variant.compare_at_price | minus: current_variant.price | money }}
+            </span>
+          {%- endif -%}
+
+          <div style="width: 100%; margin-top: 4px;">
+            <span class="product-info__tax-tag">{{ 'products.product.tax_inclusive' | t }}</span>
+          </div>
+        </div>
+
+        <!-- Stock Status -->
+        <div class="product-stock-status" style="display: flex; align-items: center; gap: 8px; font-size: 0.84rem;">
+          {%- if current_variant.available -%}
+            <span style="width: 8px; height: 8px; border-radius: 50%; background-color: var(--color-success); display: inline-block;"></span>
+            <span style="color: var(--color-success); font-weight: 500;">{{ 'products.product.in_stock' | t }}</span>
+          {%- else -%}
+            <span style="width: 8px; height: 8px; border-radius: 50%; background-color: var(--color-error); display: inline-block;"></span>
+            <span style="color: var(--color-error); font-weight: 500;">{{ 'products.product.out_of_stock' | t }}</span>
+          {%- endif -%}
+        </div>
+
+        <!-- Product Form -->
+        {%- form 'product', product, id: 'MainProductForm', class: 'product-form' -%}
+          <input type="hidden" name="id" value="{{ current_variant.id }}" class="js-variant-id-input">
+
+          <!-- Variant Options Swatches -->
+          {%- unless product.has_only_default_variant -%}
+            <div class="product-variants" style="display: flex; flex-direction: column; gap: 14px; margin: 16px 0;">
+              {%- for option in product.options_with_values -%}
+                {% render 'swatch', option: option, product: product %}
+              {%- endfor -%}
+            </div>
+          {%- endunless -%}
+
+          <!-- Quantity Stepper & Add to Cart -->
+          <div style="display: flex; gap: 12px; align-items: center; margin: 20px 0;">
+            <div class="quantity-stepper">
+              <button type="button" class="quantity-btn js-qty-btn" data-action="minus" aria-label="Decrease quantity">-</button>
+              <input type="number" name="quantity" value="1" min="1" class="quantity-input js-qty-input" aria-label="Quantity">
+              <button type="button" class="quantity-btn js-qty-btn" data-action="plus" aria-label="Increase quantity">+</button>
+            </div>
+
+            <button
+              type="submit"
+              name="add"
+              class="btn btn--primary btn--lg btn--full js-add-to-cart-btn"
+              {% unless current_variant.available %}disabled{% endunless %}
+            >
+              {%- if current_variant.available -%}
+                {{ 'products.product.add_to_cart' | t }}
+              {%- else -%}
+                {{ 'products.product.sold_out' | t }}
+              {%- endif -%}
+            </button>
+          </div>
+
+          <!-- Dynamic Buy It Now -->
+          {%- if section.settings.show_dynamic_checkout and current_variant.available -%}
+            <div style="margin-bottom: 20px;">
+              {{ form | payment_button }}
+            </div>
+          {%- endif -%}
+        {%- endform -%}
+
+        <!-- Estimated Delivery Banner -->
+        <div class="estimated-delivery-box" style="background-color: var(--color-bg-secondary); padding: 14px 18px; border-radius: var(--radius-xs); border: 1px solid var(--color-border); font-size: 0.85rem; color: var(--color-text-secondary); display: flex; align-items: center; gap: 12px;">
+          <div style="color: var(--color-accent-gold-dark);">
+            {% render 'icon-pack', icon: 'truck' %}
+          </div>
+          <div>
+            Dispatch within 24-48 hours. Express insured shipping available across India & International destinations.
+          </div>
+        </div>
+
+        <!-- Trust Badges Bar -->
+        <div class="pdp-trust-bar" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 8px 0; font-size: 0.78rem; color: var(--color-text-secondary);">
+          <div style="display: flex; align-items: center; gap: 8px;">
+            {% render 'icon-pack', icon: 'shield' %}
+            <span>BIS Hallmarked & Certified</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            {% render 'icon-pack', icon: 'exchange' %}
+            <span>7-Day Easy Exchange</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            {% render 'icon-pack', icon: 'gem' %}
+            <span>Handcrafted Heritage Artistry</span>
+          </div>
+          <div style="display: flex; align-items: center; gap: 8px;">
+            {% render 'icon-pack', icon: 'support' %}
+            <span>Dedicated Jewellery Concierge</span>
+          </div>
+        </div>
+
+        <!-- Accordions for Detailed Information -->
+        <div class="pdp-accordions" style="margin-top: 16px; border-top: 1px solid var(--color-border);">
+          <!-- 1. Description -->
+          <div class="accordion-tab is-open">
+            <button type="button" class="accordion-tab__header js-accordion-header" aria-expanded="true">
+              <span>{{ 'products.product.tabs.description' | t }}</span>
+              <span class="accordion-tab__icon">{% render 'icon-pack', icon: 'chevron-down' %}</span>
+            </button>
+            <div class="accordion-tab__content">
+              <div class="rte" style="line-height: 1.7;">
+                {{ product.description | default: "Handcrafted with immaculate precision by master artisans, this exquisite jewellery piece embodies timeless Indian royal heritage reimagined for the modern connoisseur." }}
+              </div>
+            </div>
+          </div>
+
+          <!-- 2. Specifications Table -->
+          <div class="accordion-tab">
+            <button type="button" class="accordion-tab__header js-accordion-header" aria-expanded="false">
+              <span>{{ 'products.product.tabs.specifications' | t }}</span>
+              <span class="accordion-tab__icon">{% render 'icon-pack', icon: 'chevron-down' %}</span>
+            </button>
+            <div class="accordion-tab__content">
+              <table class="specs-table">
+                <tbody>
+                  <tr>
+                    <th>Base Material</th>
+                    <td>{{ product.metafields.custom.base_material | default: "Premium Brass Alloy / Silver Base" }}</td>
+                  </tr>
+                  <tr>
+                    <th>Plating & Finish</th>
+                    <td>{{ product.metafields.custom.finish | default: "22K Micron Gold Polish / Antique Matte Finish" }}</td>
+                  </tr>
+                  <tr>
+                    <th>Stone Type</th>
+                    <td>{{ product.metafields.custom.stone_type | default: "High-Grade Kundan, Polki, Semi-Precious Beads" }}</td>
+                  </tr>
+                  <tr>
+                    <th>Lock / Closure</th>
+                    <td>{{ product.metafields.custom.closure | default: "Adjustable Dori / Screw Back / Lobster Clasp" }}</td>
+                  </tr>
+                  <tr>
+                    <th>Occasion</th>
+                    <td>{{ product.metafields.custom.occasion | default: "Bridal, Wedding, Festive, High-Occasion Celebrations" }}</td>
+                  </tr>
+                  <tr>
+                    <th>Certification</th>
+                    <td>{{ product.metafields.custom.certification | default: "100% Quality Inspected & Authentic Guarantee" }}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- 3. Material & Care -->
+          <div class="accordion-tab">
+            <button type="button" class="accordion-tab__header js-accordion-header" aria-expanded="false">
+              <span>{{ 'products.product.tabs.material_care' | t }}</span>
+              <span class="accordion-tab__icon">{% render 'icon-pack', icon: 'chevron-down' %}</span>
+            </button>
+            <div class="accordion-tab__content">
+              <ul style="list-style: disc; padding-left: 20px; display: flex; flex-direction: column; gap: 6px;">
+                <li>Store each piece separately in an airtight zip pouch or velvet box to prevent scratches.</li>
+                <li>Avoid direct contact with water, perfumes, lotions, sanitizers, and harsh chemicals.</li>
+                <li>Gently wipe clean with a soft microfiber cloth after every wear to preserve luster.</li>
+                <li>Keep away from extreme humidity and direct sunlight when storing.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 4. Shipping & Returns -->
+          <div class="accordion-tab">
+            <button type="button" class="accordion-tab__header js-accordion-header" aria-expanded="false">
+              <span>{{ 'products.product.tabs.shipping_returns' | t }}</span>
+              <span class="accordion-tab__icon">{% render 'icon-pack', icon: 'chevron-down' %}</span>
+            </button>
+            <div class="accordion-tab__content">
+              <p>We provide 100% insured delivery in tamper-evident security boxes.</p>
+              <ul style="list-style: disc; padding-left: 20px; display: flex; flex-direction: column; gap: 6px; margin-top: 8px;">
+                <li>Domestic delivery across India within 3-5 business days.</li>
+                <li>International express delivery within 5-8 business days.</li>
+                <li>Complimentary 7-day exchange for any sizing or transit issues.</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Share Piece -->
+        <div style="display: flex; align-items: center; gap: 12px; margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--color-border);">
+          <span style="font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--color-text-secondary); font-weight: 600;">Share Piece:</span>
+          <button type="button" class="btn-link js-copy-product-link" style="font-size: 0.78rem; text-transform: none;">
+            {% render 'icon-pack', icon: 'share' %}
+            <span style="margin-left: 4px;">Copy Link</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Sticky Bottom Add to Cart Bar -->
+<div id="StickyAddToCart" class="sticky-buy-bar">
+  <div class="sticky-buy-bar__info">
+    {%- if featured_media != blank -%}
+      <img src="{{ featured_media | image_url: width: 100 }}" alt="{{ product.title | escape }}" class="sticky-buy-bar__thumb">
+    {%- endif -%}
+    <div>
+      <div class="sticky-buy-bar__title">{{ product.title }}</div>
+      <div class="sticky-buy-bar__price">{{ current_variant.price | money }}</div>
+    </div>
+  </div>
+
+  <button type="button" class="btn btn--primary btn--sm js-sticky-add-btn" data-variant-id="{{ current_variant.id }}" {% unless current_variant.available %}disabled{% endunless %}>
+    {%- if current_variant.available -%}
+      {{ 'products.product.add_to_cart' | t }}
+    {%- else -%}
+      {{ 'products.product.sold_out' | t }}
+    {%- endif -%}
+  </button>
+</div>
+
+<!-- Product Variants JSON for dynamic price/image update -->
+<script type="application/json" id="ProductJson-{{ product.id }}">
+  {{ product | json }}
+</script>
+
+{% schema %}
+{
+  "name": "Product Details",
+  "settings": [
+    {
+      "type": "checkbox",
+      "id": "show_dynamic_checkout",
+      "label": "Show Dynamic Checkout Button (Buy Now)",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_zoom",
+      "label": "Enable Click-to-Zoom on Media",
+      "default": true
+    }
+  ]
+}
+{% endschema %}

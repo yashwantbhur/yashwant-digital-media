@@ -1,0 +1,123 @@
+{% comment %}
+  MB EXIM Jewellery — AJAX Cart Drawer
+{% endcomment %}
+
+<div id="CartDrawer" class="cart-drawer" aria-hidden="true" role="dialog" aria-modal="true">
+  <!-- Header -->
+  <div class="cart-drawer__header">
+    <div style="display: flex; align-items: baseline; gap: 8px;">
+      <h2 class="cart-drawer__title">{{ 'sections.cart.title' | t }}</h2>
+      <span class="js-cart-header-count" style="font-size: 0.8rem; color: var(--color-text-muted);">
+        ({{ cart.item_count }})
+      </span>
+    </div>
+    <button type="button" class="header-action-btn js-cart-drawer-close" aria-label="{{ 'general.accessibility.close' | t }}">
+      {% render 'icon-pack', icon: 'close' %}
+    </button>
+  </div>
+
+  <!-- Free Shipping Progress Bar -->
+  {%- if settings.enable_free_shipping_bar -%}
+    <div class="shipping-bar js-free-shipping-container">
+      <div class="shipping-bar__text js-free-shipping-text">
+        Calculating shipping eligibility...
+      </div>
+      <div class="shipping-bar__progress">
+        <div class="shipping-bar__fill js-free-shipping-bar" style="width: 0%;"></div>
+      </div>
+    </div>
+  {%- endif -%}
+
+  <!-- Cart Drawer Body (Filled or Empty) -->
+  <div id="CartDrawerItems" class="cart-drawer__body">
+    {%- if cart.item_count > 0 -%}
+      {%- for item in cart.items -%}
+        <div class="cart-item" data-line="{{ forloop.index }}" data-key="{{ item.key }}">
+          <div class="cart-item__media">
+            {%- if item.image != blank -%}
+              <img src="{{ item.image | image_url: width: 160 }}" alt="{{ item.title | escape }}" loading="lazy">
+            {%- endif -%}
+          </div>
+
+          <div class="cart-item__details">
+            <h3 class="cart-item__title">
+              <a href="{{ item.url }}">{{ item.product.title }}</a>
+            </h3>
+
+            {%- unless item.product.has_only_default_variant -%}
+              <span class="cart-item__variant">{{ item.variant.title }}</span>
+            {%- endunless -%}
+
+            <div class="cart-item__price">
+              {{ item.final_line_price | money }}
+            </div>
+
+            <!-- Quantity Stepper -->
+            <div class="quantity-stepper" style="margin-top: 6px;">
+              <button type="button" class="quantity-btn js-cart-qty-change" data-action="minus" data-key="{{ item.key }}" data-current-qty="{{ item.quantity }}">-</button>
+              <span class="quantity-input" style="display: flex; align-items: center; justify-content: center;">{{ item.quantity }}</span>
+              <button type="button" class="quantity-btn js-cart-qty-change" data-action="plus" data-key="{{ item.key }}" data-current-qty="{{ item.quantity }}">+</button>
+            </div>
+          </div>
+
+          <button type="button" class="cart-item__remove js-cart-item-remove" data-key="{{ item.key }}" aria-label="{{ 'sections.cart.remove' | t }}">
+            {% render 'icon-pack', icon: 'close' %}
+          </button>
+        </div>
+      {%- endfor -%}
+    {%- else -%}
+      <div class="cart-empty">
+        <div class="cart-empty__icon">
+          {% render 'icon-pack', icon: 'gem' %}
+        </div>
+        <h3 style="font-family: var(--font-heading); font-size: 1.35rem; margin-bottom: 4px;">{{ 'sections.cart.empty_title' | t }}</h3>
+        <p style="font-size: 0.85rem; color: var(--color-text-secondary); max-width: 280px; margin-bottom: 16px;">
+          {{ 'sections.cart.empty_subtext' | t }}
+        </p>
+        <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary btn--sm js-cart-drawer-close">
+          {{ 'sections.cart.explore_collections' | t }}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+
+  <!-- Cart Drawer Footer -->
+  <div id="CartDrawerFooter" class="cart-drawer__footer" {% if cart.item_count == 0 %}style="display: none;"{% endif %}>
+    <!-- Gift Note Collapsible -->
+    {%- if settings.enable_cart_note -%}
+      <details class="cart-note-details" style="font-size: 0.82rem; border-bottom: 1px solid var(--color-border); padding-bottom: 10px;">
+        <summary style="cursor: pointer; color: var(--color-text-secondary); font-weight: 500;">
+          {{ 'sections.cart.note' | t }}
+        </summary>
+        <div style="margin-top: 8px;">
+          <textarea name="note" id="CartDrawerNote" class="form-textarea" placeholder="{{ 'sections.cart.note_placeholder' | t }}" style="min-height: 70px; font-size: 0.82rem;">{{ cart.note }}</textarea>
+        </div>
+      </details>
+    {%- endif -%}
+
+    <div class="cart-drawer__subtotal-row">
+      <span>{{ 'sections.cart.subtotal' | t }}</span>
+      <span class="js-cart-drawer-subtotal">{{ cart.total_price | money }}</span>
+    </div>
+
+    <p style="font-size: 0.75rem; color: var(--color-text-muted); text-align: center;">
+      {{ 'sections.cart.taxes_included_and_shipping_policy_html' | t }}
+    </p>
+
+    <div style="display: flex; flex-direction: column; gap: 8px;">
+      <a href="/checkout" class="btn btn--primary btn--full btn--lg" style="letter-spacing: 0.08em;">
+        {{ 'sections.cart.checkout' | t }}
+      </a>
+      <a href="{{ routes.cart_url }}" class="btn btn--outline btn--full btn--sm" style="text-align: center;">
+        {{ 'sections.cart.view_cart' | t }}
+      </a>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Cart Drawer",
+  "settings": []
+}
+{% endschema %}

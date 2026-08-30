@@ -1,0 +1,74 @@
+{% comment %}
+  MB EXIM Jewellery — Search & Discovery Facet Filters Snippet
+  Usage: {% render 'facet-filters', results: collection %}
+{% endcomment %}
+
+<form id="FacetFiltersForm" class="facets__form">
+  <div class="facets__wrapper" style="display: flex; flex-direction: column; gap: 20px;">
+    {%- for filter in results.filters -%}
+      <div class="facet-group" style="border-bottom: 1px solid var(--color-border); padding-bottom: 18px;">
+        <div class="facet-group__header" style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 12px;">
+          <span style="font-family: var(--font-heading); font-size: 1.05rem; font-weight: 600; color: var(--color-text-primary);">{{ filter.label }}</span>
+          {%- if filter.active_values.size > 0 -%}
+            <a href="{{ filter.url_to_remove }}" class="facet-group__reset" style="font-size: 0.72rem; color: var(--color-accent-gold-dark); text-decoration: underline;">{{ 'sections.collection_template.reset' | t }}</a>
+          {%- endif -%}
+        </div>
+
+        {%- case filter.type -%}
+          {%- when 'list' or 'boolean' -%}
+            <ul class="facet-group__list" style="display: flex; flex-direction: column; gap: 8px; list-style: none; padding: 0; margin: 0; max-height: 240px; overflow-y: auto;">
+              {%- for value in filter.values -%}
+                <li class="facet-item" style="display: flex; align-items: center; gap: 8px; font-size: 0.86rem; color: var(--color-text-secondary);">
+                  <input
+                    type="checkbox"
+                    name="{{ value.param_name }}"
+                    value="{{ value.value }}"
+                    id="Filter-{{ filter.param_name }}-{{ forloop.index }}"
+                    {% if value.active %}checked{% endif %}
+                    {% if value.count == 0 and value.active == false %}disabled{% endif %}
+                    class="js-facet-checkbox"
+                    style="accent-color: var(--color-btn-bg); width: 16px; height: 16px; cursor: pointer;"
+                  >
+                  <label for="Filter-{{ filter.param_name }}-{{ forloop.index }}" style="cursor: pointer; flex: 1; display: flex; justify-content: space-between;">
+                    <span>{{ value.label }}</span>
+                    <span style="color: var(--color-text-muted); font-size: 0.76rem;">({{ value.count }})</span>
+                  </label>
+                </li>
+              {%- endfor -%}
+            </ul>
+
+          {%- when 'price_range' -%}
+            <div class="facet-price" style="display: flex; gap: 10px; align-items: center;">
+              <div class="form-group" style="flex: 1; margin: 0;">
+                <label for="Filter-Price-Min" class="sr-only">{{ 'sections.collection_template.price_range_from' | t }}</label>
+                <input
+                  type="number"
+                  name="{{ filter.min_value.param_name }}"
+                  id="Filter-Price-Min"
+                  {% if filter.min_value.value %}value="{{ filter.min_value.value | money_without_currency | replace: ',', '' }}"{% endif %}
+                  placeholder="Min ({{ cart.currency.symbol }})"
+                  min="0"
+                  class="form-input"
+                  style="padding: 8px 12px; font-size: 0.85rem;"
+                >
+              </div>
+              <span style="color: var(--color-text-muted);">-</span>
+              <div class="form-group" style="flex: 1; margin: 0;">
+                <label for="Filter-Price-Max" class="sr-only">{{ 'sections.collection_template.price_range_to' | t }}</label>
+                <input
+                  type="number"
+                  name="{{ filter.max_value.param_name }}"
+                  id="Filter-Price-Max"
+                  {% if filter.max_value.value %}value="{{ filter.max_value.value | money_without_currency | replace: ',', '' }}"{% endif %}
+                  placeholder="Max ({{ cart.currency.symbol }})"
+                  min="0"
+                  class="form-input"
+                  style="padding: 8px 12px; font-size: 0.85rem;"
+                >
+              </div>
+            </div>
+        {%- endcase -%}
+      </div>
+    {%- endfor -%}
+  </div>
+</form>

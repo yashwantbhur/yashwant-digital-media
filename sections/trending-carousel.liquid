@@ -1,0 +1,119 @@
+{% comment %}
+  MB EXIM Jewellery — Trending Carousel Section
+{% endcomment %}
+
+{%- liquid
+  assign collection = section.settings.collection
+  if collection == blank or collection.products.size == 0
+    assign collection = collections['all']
+  endif
+  assign limit = section.settings.products_to_show | default: 6
+-%}
+
+<section class="trending-carousel-section section-spacing" data-section-id="{{ section.id }}">
+  <div class="container">
+    <div class="section-header" style="display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-bottom: 28px; text-align: left; max-width: 100%;">
+      <div>
+        {%- if section.settings.eyebrow != blank -%}
+          <span class="section-eyebrow">{{ section.settings.eyebrow }}</span>
+        {%- endif -%}
+        <h2 class="section-title" style="margin: 0;">{{ section.settings.heading }}</h2>
+      </div>
+
+      <!-- Prev / Next Controls -->
+      <div style="display: flex; gap: 8px;">
+        <button type="button" class="header-action-btn js-carousel-prev" aria-label="Previous Products" style="border: 1px solid var(--color-border);">
+          {% render 'icon-pack', icon: 'arrow-left' %}
+        </button>
+        <button type="button" class="header-action-btn js-carousel-next" aria-label="Next Products" style="border: 1px solid var(--color-border);">
+          {% render 'icon-pack', icon: 'arrow-right' %}
+        </button>
+      </div>
+    </div>
+
+    <div class="carousel-track-wrapper" style="overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none; padding-bottom: 12px;">
+      <div class="carousel-track js-carousel-track" style="display: flex; gap: clamp(12px, 2vw, 24px);">
+        {%- if collection != blank and collection.products.size > 0 -%}
+          {%- for product in collection.products limit: limit -%}
+            <div class="carousel-item" style="flex: 0 0 clamp(240px, 30vw, 320px); scroll-snap-align: start;">
+              {% render 'product-card', product: product, aspect_ratio: 'portrait' %}
+            </div>
+          {%- endfor -%}
+        {%- else -%}
+          {%- for i in (1..limit) -%}
+            <div class="carousel-item" style="flex: 0 0 clamp(240px, 30vw, 320px); scroll-snap-align: start;">
+              <div class="product-card">
+                <div class="product-card__media-wrapper product-card__media-wrapper--portrait">
+                  {{ 'product-' | append: i | placeholder_svg_tag: 'product-card__image' }}
+                </div>
+                <div class="product-card__content">
+                  <span class="product-card__vendor">MB EXIM</span>
+                  <h3 class="product-card__title">Polki Antique Gold Bangles</h3>
+                  <div class="product-price">₹12,499</div>
+                </div>
+              </div>
+            </div>
+          {%- endfor -%}
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener('DOMContentLoaded', () => {
+    const section = document.querySelector('[data-section-id="{{ section.id }}"]');
+    if (!section) return;
+    const track = section.querySelector('.js-carousel-track');
+    const prevBtn = section.querySelector('.js-carousel-prev');
+    const nextBtn = section.querySelector('.js-carousel-next');
+
+    if (track && prevBtn && nextBtn) {
+      prevBtn.addEventListener('click', () => {
+        track.parentElement.scrollBy({ left: -320, behavior: 'smooth' });
+      });
+      nextBtn.addEventListener('click', () => {
+        track.parentElement.scrollBy({ left: 320, behavior: 'smooth' });
+      });
+    }
+  });
+</script>
+
+{% schema %}
+{
+  "name": "Trending Carousel",
+  "settings": [
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Collection"
+    },
+    {
+      "type": "text",
+      "id": "eyebrow",
+      "label": "Eyebrow Text",
+      "default": "CONNOISSEUR'S CHOICE"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Heading",
+      "default": "Trending Masterpieces"
+    },
+    {
+      "type": "range",
+      "id": "products_to_show",
+      "min": 4,
+      "max": 12,
+      "step": 1,
+      "label": "Products to Show",
+      "default": 6
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trending Carousel"
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,33 @@
+{% comment %}
+  MB EXIM Jewellery — Floating WhatsApp Concierge Button
+{% endcomment %}
+
+{%- if settings.enable_whatsapp_floating and settings.whatsapp_number != blank -%}
+  {%- liquid
+    assign clean_phone = settings.whatsapp_number | replace: '+', '' | replace: ' ', '' | replace: '-', ''
+    assign encoded_msg = settings.whatsapp_message | url_encode
+    assign whatsapp_url = 'https://wa.me/' | append: clean_phone | append: '?text=' | append: encoded_msg
+  -%}
+  <a
+    href="{{ whatsapp_url }}"
+    target="_blank"
+    rel="noopener noreferrer"
+    class="whatsapp-floating {% if settings.whatsapp_position == 'bottom_left' %}whatsapp-floating--left{% endif %}"
+    aria-label="Chat with Jewellery Concierge on WhatsApp"
+    style="{% if settings.whatsapp_position == 'bottom_left' %}left: 24px; right: auto;{% endif %}"
+  >
+    {% render 'icon-pack', icon: 'whatsapp' %}
+  </a>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "WhatsApp Concierge",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Configure WhatsApp button in Theme Settings > WhatsApp Concierge."
+    }
+  ]
+}
+{% endschema %}

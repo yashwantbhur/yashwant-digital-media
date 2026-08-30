@@ -1,0 +1,48 @@
+{% comment %}
+  MB EXIM Jewellery — Branded 404 Error Page Section
+{% endcomment %}
+
+<div class="page-404 section-spacing" data-section-id="{{ section.id }}">
+  <div class="container container--narrow" style="text-align: center;">
+    <div style="background: var(--color-bg-surface); padding: clamp(40px, 6vw, 80px) 24px; border-radius: var(--radius-sm); border: 1px solid var(--color-border); box-shadow: var(--shadow-card);">
+      <div style="width: 64px; height: 64px; color: var(--color-accent-gold-dark); margin: 0 auto 16px;">
+        {% render 'icon-pack', icon: 'gem' %}
+      </div>
+
+      <span class="section-eyebrow" style="color: var(--color-accent-gold-dark);">ERROR 404</span>
+
+      <h1 style="font-family: var(--font-heading); font-size: clamp(1.8rem, 4vw, 2.8rem); margin: 12px 0 16px; letter-spacing: 0.04em;">
+        {{ 'templates.404.title' | t }}
+      </h1>
+
+      <p style="font-size: 1rem; color: var(--color-text-secondary); max-width: 480px; margin: 0 auto 36px; line-height: 1.6;">
+        {{ 'templates.404.subtext' | t }}
+      </p>
+
+      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;">
+        <a href="{{ routes.all_products_collection_url }}?sort_by=created-descending" class="btn btn--primary">
+          {{ 'templates.404.shop_new_arrivals' | t }}
+        </a>
+        <a href="{{ routes.all_products_collection_url }}?sort_by=best-selling" class="btn btn--outline">
+          {{ 'templates.404.shop_best_sellers' | t }}
+        </a>
+        <button type="button" class="btn btn--outline js-search-modal-open">
+          {{ 'templates.404.search_collection' | t }}
+        </button>
+      </div>
+
+      <div style="margin-top: 28px;">
+        <a href="{{ routes.root_url }}" class="btn-link" style="font-size: 0.82rem;">
+          &larr; {{ 'templates.404.back_to_home' | t }}
+        </a>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "404 Page",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,100 @@
+{% comment %}
+  MB EXIM Jewellery — Subtle Trust & Guarantee Bar
+{% endcomment %}
+
+<div class="trust-bar" data-section-id="{{ section.id }}">
+  <div class="container">
+    <div class="trust-bar__grid">
+      {%- for block in section.blocks -%}
+        <div class="trust-item" {{ block.shopify_attributes }}>
+          <div class="trust-item__icon">
+            {% render 'icon-pack', icon: block.settings.icon %}
+          </div>
+          <div>
+            <h3 class="trust-item__title">{{ block.settings.title }}</h3>
+            <p class="trust-item__sub">{{ block.settings.subtitle }}</p>
+          </div>
+        </div>
+      {%- endfor -%}
+    </div>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Trust Bar",
+  "settings": [],
+  "blocks": [
+    {
+      "type": "trust_pillar",
+      "name": "Trust Pillar",
+      "settings": [
+        {
+          "type": "select",
+          "id": "icon",
+          "label": "Icon",
+          "options": [
+            { "value": "shield", "label": "Shield / Hallmark" },
+            { "value": "truck", "label": "Truck / Shipping" },
+            { "value": "exchange", "label": "Exchange / Return" },
+            { "value": "support", "label": "Headset / Support" },
+            { "value": "gem", "label": "Gem / Craftsmanship" }
+          ],
+          "default": "shield"
+        },
+        {
+          "type": "text",
+          "id": "title",
+          "label": "Title",
+          "default": "100% Certified Hallmark"
+        },
+        {
+          "type": "text",
+          "id": "subtitle",
+          "label": "Subtitle",
+          "default": "Guaranteed authentic craftsmanship"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Trust Bar",
+      "blocks": [
+        {
+          "type": "trust_pillar",
+          "settings": {
+            "icon": "shield",
+            "title": "100% Certified Authentic",
+            "subtitle": "BIS Hallmarked & Quality Tested"
+          }
+        },
+        {
+          "type": "trust_pillar",
+          "settings": {
+            "icon": "truck",
+            "title": "Insured Express Delivery",
+            "subtitle": "Safe, secure doorstep dispatch"
+          }
+        },
+        {
+          "type": "trust_pillar",
+          "settings": {
+            "icon": "exchange",
+            "title": "7-Day Easy Exchange",
+            "subtitle": "Hassle-free guarantee"
+          }
+        },
+        {
+          "type": "trust_pillar",
+          "settings": {
+            "icon": "support",
+            "title": "Personal Concierge",
+            "subtitle": "Expert styling & support"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}

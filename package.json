@@ -1,0 +1,20 @@
+{
+  "name": "yashwant-digital-media",
+  "version": "1.0.0",
+  "description": "Yashwant Digital Media — Premium Digital Growth, Marketing & AI Agency Website",
+  "private": true,
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "digital-marketing",
+    "meta-ads",
+    "google-ads",
+    "seo",
+    "ecommerce",
+    "web-development",
+    "ai-automation"
+  ],
+  "author": "Yashwant Digital Media",
+  "license": "UNLICENSED"
+}

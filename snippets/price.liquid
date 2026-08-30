@@ -1,0 +1,52 @@
+{% comment %}
+  MB EXIM Jewellery — Dynamic Price Component
+  Usage: {% render 'price', product: product, use_variant: false, show_badges: false %}
+{% endcomment %}
+
+{%- liquid
+  if use_variant
+    assign target = product.selected_or_first_available_variant
+  else
+    assign target = product
+  endif
+
+  assign compare_at_price = target.compare_at_price
+  assign price = target.price | default: 199900
+  assign available = target.available | default: true
+  assign on_sale = false
+  if compare_at_price > price
+    assign on_sale = true
+    assign savings = compare_at_price | minus: price
+    assign discount_percent = savings | times: 100.0 | divided_by: compare_at_price | round
+  endif
+-%}
+
+<div class="product-price-container {% if on_sale %}product-price-container--on-sale{% endif %}">
+  <div class="product-card__price-wrap">
+    <span class="sr-only">{{ 'products.product.regular_price' | t }}</span>
+    <span class="product-price">{{ price | money }}</span>
+
+    {%- if on_sale -%}
+      <span class="sr-only">{{ 'products.product.sale_price' | t }}</span>
+      <s class="product-price--compare">{{ compare_at_price | money }}</s>
+      <span class="product-price__discount">
+        {{ discount_percent }}% OFF
+      </span>
+    {%- endif -%}
+  </div>
+
+  {%- if target.unit_price_measurement -%}
+    <div class="unit-price caption">
+      <span class="sr-only">{{ 'products.product.unit_price' | t }}</span>
+      <span>{{ target.unit_price | money }}</span>
+      <span aria-hidden="true">/</span>
+      <span class="sr-only">&nbsp;{{ 'general.accessibility.unit_price_separator' | t }}&nbsp;</span>
+      <span>
+        {%- if target.unit_price_measurement.reference_value != 1 -%}
+          {{- target.unit_price_measurement.reference_value -}}
+        {%- endif -%}
+        {{ target.unit_price_measurement.reference_unit }}
+      </span>
+    </div>
+  {%- endif -%}
+</div>

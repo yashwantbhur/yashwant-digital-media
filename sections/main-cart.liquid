@@ -1,0 +1,85 @@
+{% comment %}
+  MB EXIM Jewellery — Full Cart Page Template
+{% endcomment %}
+
+<div class="cart-page section-spacing--compact">
+  <div class="container container--narrow">
+    <div class="section-header">
+      <span class="section-eyebrow">Shopping Bag</span>
+      <h1 class="section-title">{{ 'sections.cart.title' | t }}</h1>
+    </div>
+
+    {%- if cart.item_count > 0 -%}
+      <form action="{{ routes.cart_url }}" method="post" id="cart" class="cart-form">
+        <div style="background: var(--color-bg-surface); border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: clamp(20px, 4vw, 36px); box-shadow: var(--shadow-card);">
+          <div style="display: flex; flex-direction: column; gap: 20px;">
+            {%- for item in cart.items -%}
+              <div class="cart-item" style="grid-template-columns: 90px 1fr auto; padding-bottom: 20px;">
+                <div class="cart-item__media" style="width: 90px; height: 110px;">
+                  {%- if item.image != blank -%}
+                    <img src="{{ item.image | image_url: width: 180 }}" alt="{{ item.title | escape }}" loading="lazy">
+                  {%- endif -%}
+                </div>
+
+                <div class="cart-item__details">
+                  <h3 class="cart-item__title" style="font-size: 1.15rem;">
+                    <a href="{{ item.url }}">{{ item.product.title }}</a>
+                  </h3>
+                  {%- unless item.product.has_only_default_variant -%}
+                    <span class="cart-item__variant">{{ item.variant.title }}</span>
+                  {%- endunless -%}
+                  <div class="cart-item__price" style="font-size: 1rem; margin-top: 4px;">
+                    {{ item.final_line_price | money }}
+                  </div>
+                  <div class="quantity-stepper" style="margin-top: 10px;">
+                    <button type="button" class="quantity-btn js-cart-qty-change" data-action="minus" data-key="{{ item.key }}" data-current-qty="{{ item.quantity }}">-</button>
+                    <span class="quantity-input" style="display: flex; align-items: center; justify-content: center;">{{ item.quantity }}</span>
+                    <button type="button" class="quantity-btn js-cart-qty-change" data-action="plus" data-key="{{ item.key }}" data-current-qty="{{ item.quantity }}">+</button>
+                  </div>
+                </div>
+
+                <button type="button" class="cart-item__remove js-cart-item-remove" data-key="{{ item.key }}" aria-label="{{ 'sections.cart.remove' | t }}">
+                  {% render 'icon-pack', icon: 'close' %}
+                </button>
+              </div>
+            {%- endfor -%}
+          </div>
+
+          <!-- Summary & Checkout Footer -->
+          <div style="margin-top: 32px; padding-top: 24px; border-top: 1px solid var(--color-border); display: flex; flex-direction: column; gap: 16px;">
+            <div style="display: flex; align-items: baseline; justify-content: space-between; font-family: var(--font-heading); font-size: 1.5rem; font-weight: 600;">
+              <span>{{ 'sections.cart.subtotal' | t }}</span>
+              <span>{{ cart.total_price | money }}</span>
+            </div>
+            <p style="font-size: 0.8rem; color: var(--color-text-muted);">
+              {{ 'sections.cart.taxes_included_and_shipping_policy_html' | t }}
+            </p>
+            <button type="submit" name="checkout" class="btn btn--primary btn--lg btn--full">
+              {{ 'sections.cart.checkout' | t }}
+            </button>
+          </div>
+        </div>
+      </form>
+    {%- else -%}
+      <div class="cart-empty" style="background: var(--color-bg-surface); border: 1px solid var(--color-border); border-radius: var(--radius-sm); padding: 64px 20px;">
+        <div class="cart-empty__icon">
+          {% render 'icon-pack', icon: 'gem' %}
+        </div>
+        <h2 style="font-family: var(--font-heading); font-size: 1.6rem; margin-bottom: 8px;">{{ 'sections.cart.empty_title' | t }}</h2>
+        <p style="font-size: 0.95rem; color: var(--color-text-secondary); max-width: 420px; margin-bottom: 24px;">
+          {{ 'sections.cart.empty_subtext' | t }}
+        </p>
+        <a href="{{ routes.all_products_collection_url }}" class="btn btn--primary">
+          {{ 'sections.cart.explore_collections' | t }}
+        </a>
+      </div>
+    {%- endif -%}
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Cart Page",
+  "settings": []
+}
+{% endschema %}
