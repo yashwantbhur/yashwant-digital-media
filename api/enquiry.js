@@ -7,14 +7,28 @@
  * - Anti-spam Honeypot Trap
  * - Resilient server-side validation
  * - Native Resend REST API integration (Node 18+ fetch)
- * - Safe environment variable credential loading
+ * - Multi-alias environment variable resolution
  */
 
-const TARGET_EMAIL = process.env.NOTIFICATION_EMAIL || 'yashwantbhura444555@gmail.com';
+const TARGET_EMAIL = process.env.NOTIFICATION_EMAIL || process.env.TARGET_EMAIL || 'yashwantbhura444555@gmail.com';
 
 function sanitize(str) {
   if (typeof str !== 'string') return '';
   return str.replace(/[<>]/g, '').trim();
+}
+
+function getResendKey() {
+  return (
+    process.env.RESEND_API_KEY ||
+    process.env.resend_api_key ||
+    process.env.EMAIL_API_KEY ||
+    process.env.email_api_key ||
+    process.env.RESEND_KEY ||
+    process.env.resend_key ||
+    process.env.RESEND ||
+    process.env.API_KEY ||
+    ''
+  ).trim();
 }
 
 module.exports = async function handler(req, res) {
@@ -48,7 +62,6 @@ module.exports = async function handler(req, res) {
     // 1. Anti-Spam Honeypot Verification (_gotcha or _hp)
     if ((body._gotcha && body._gotcha.trim().length > 0) || (body._hp && body._hp.trim().length > 0)) {
       console.warn('[SECURITY] Spam bot trapped via honeypot.');
-      // Return 200 to confuse bots without dispatching
       return res.status(200).json({
         success: true,
         leadId: `LEAD-${Date.now().toString(36).toUpperCase()}`,
@@ -143,13 +156,13 @@ module.exports = async function handler(req, res) {
     let emailDelivered = false;
     let emailError = null;
 
-    const apiKey = process.env.RESEND_API_KEY;
+    const apiKey = getResendKey();
     if (apiKey) {
       try {
         const resendRes = await fetch('https://api.resend.com/emails', {
           method: 'POST',
           headers: {
-            'Authorization': `Bearer ${apiKey.trim()}`,
+            'Authorization': `Bearer ${apiKey}`,
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
@@ -179,6 +192,7 @@ module.exports = async function handler(req, res) {
       success: true,
       leadId,
       emailDelivered,
+      hasKeyConfigured: Boolean(apiKey),
       note: emailDelivered ? 'Email notification delivered successfully.' : (emailError || 'Email delivery requires production credentials/configuration.'),
       message: 'Enquiry received successfully.'
     });
