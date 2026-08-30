@@ -4,12 +4,9 @@
  * Target Notification Email: yashwantbhura444555@gmail.com
  *
  * Security & Reliability:
- * - Read-only serverless filesystem compatibility (no local JSON dependency)
- * - Honeypot spam trap (_gotcha)
- * - Bot velocity time verification (formTimestamp >= 1.5s)
- * - Input sanitization & RFC email regex validation
- * - Native Resend REST API integration (via built-in Node 18+ fetch)
- * - Optional SMTP fallback via nodemailer
+ * - Anti-spam Honeypot Trap
+ * - Resilient server-side validation
+ * - Native Resend REST API integration (Node 18+ fetch)
  * - Safe environment variable credential loading
  */
 
@@ -48,33 +45,29 @@ module.exports = async function handler(req, res) {
     }
     body = body || {};
 
-    // 1. Anti-Spam Honeypot Verification
-    if (body._gotcha && body._gotcha.trim().length > 0) {
-      console.warn('[SECURITY] Spam bot trapped via honeypot field.');
-      return res.status(400).json({ success: false, error: 'Invalid submission' });
+    // 1. Anti-Spam Honeypot Verification (_gotcha or _hp)
+    if ((body._gotcha && body._gotcha.trim().length > 0) || (body._hp && body._hp.trim().length > 0)) {
+      console.warn('[SECURITY] Spam bot trapped via honeypot.');
+      // Return 200 to confuse bots without dispatching
+      return res.status(200).json({
+        success: true,
+        leadId: `LEAD-${Date.now().toString(36).toUpperCase()}`,
+        emailDelivered: false,
+        message: 'Enquiry received.'
+      });
     }
 
-    // 2. Anti-Bot Velocity Check (must take >= 1.5 seconds)
-    if (body.formTimestamp) {
-      const renderTime = parseInt(body.formTimestamp, 10);
-      const elapsed = Date.now() - renderTime;
-      if (elapsed < 1500) {
-        console.warn(`[SECURITY] Bot velocity violation: submitted in ${elapsed}ms`);
-        return res.status(400).json({ success: false, error: 'Submission too rapid' });
-      }
-    }
-
-    // 3. Extract & Sanitize Input Fields
+    // 2. Extract & Sanitize Input Fields
     const name = sanitize(body.name);
     const company = sanitize(body.company) || 'Not Provided';
     const phone = sanitize(body.phone);
     const email = sanitize(body.email);
-    const service = sanitize(body.service);
+    const service = sanitize(body.service) || 'General Consultation';
     const budget = sanitize(body.budget) || 'Discussion on Call';
     const message = sanitize(body.message) || 'No specific notes provided.';
     const sourceUrl = sanitize(body.sourceUrl) || 'Direct Website';
 
-    // 4. Server-Side Validation
+    // 3. Validation
     if (!name || name.length < 2) {
       return res.status(400).json({ success: false, error: 'Please provide your full name (minimum 2 characters).' });
     }
@@ -89,21 +82,17 @@ module.exports = async function handler(req, res) {
       return res.status(400).json({ success: false, error: 'Please provide a valid email address.' });
     }
 
-    if (!service) {
-      return res.status(400).json({ success: false, error: 'Please select a required service.' });
-    }
-
     const leadId = `LEAD-${Date.now().toString(36).toUpperCase()}`;
     const timestamp = new Date().toISOString();
 
-    console.log(`[LEAD INCOMING] ${leadId} | Name: ${name} | Service: ${service} | Phone: ${phone}`);
+    console.log(`[LEAD INCOMING] ${leadId} | Name: ${name} | Phone: ${phone} | Email: ${email} | Service: ${service}`);
 
-    // Build Formatted HTML Email
+    // 4. Build Formatted HTML Email
     const htmlContent = `
       <div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; max-width: 600px; margin: 0 auto; background-color: #0b0e14; color: #ffffff; padding: 25px; border-radius: 12px; border: 1px solid rgba(0, 242, 254, 0.3);">
         <div style="border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px; margin-bottom: 20px;">
           <h2 style="color: #00f2fe; margin: 0 0 5px 0; font-size: 22px;">Yashwant Digital Media</h2>
-          <p style="color: #94a3b8; font-size: 14px; margin: 0;">New Project Enquiry • Reference: <strong style="color: #00f2fe;">${leadId}</strong></p>
+          <p style="color: #94a3b8; font-size: 14px; margin: 0;">New Project Lead • Reference: <strong style="color: #00f2fe;">${leadId}</strong></p>
         </div>
         
         <table style="width: 100%; border-collapse: collapse; font-size: 15px; margin-bottom: 20px;">
@@ -150,14 +139,17 @@ module.exports = async function handler(req, res) {
       </div>
     `;
 
-    // 5. Transactional Email Dispatch Strategy
-    // Strategy A: Resend API (Preferred for Vercel Serverless)
-    if (process.env.RESEND_API_KEY) {
+    // 5. Resend API Email Dispatch
+    let emailDelivered = false;
+    let emailError = null;
+
+    const apiKey = process.env.RESEND_API_KEY;
+    if (apiKey) {
       try {
         const resendRes = await fetch('https://api.resend.com/emails', {
           method: 'POST',
           headers: {
-            'Authorization': `Bearer ${process.env.RESEND_API_KEY}`,
+            'Authorization': `Bearer ${apiKey.trim()}`,
             'Content-Type': 'application/json'
           },
           body: JSON.stringify({
@@ -169,72 +161,33 @@ module.exports = async function handler(req, res) {
           })
         });
 
-        if (resendRes.ok) {
-          console.log(`[RESEND SUCCESS] Lead notification sent to ${TARGET_EMAIL}`);
-          return res.status(200).json({
-            success: true,
-            leadId,
-            emailDelivered: true,
-            message: 'Enquiry received and notification delivered to leadership team.'
-          });
+        const resendData = await resendRes.json().catch(() => ({}));
+        if (resendRes.ok && resendData.id) {
+          console.log(`[RESEND SUCCESS] Sent to ${TARGET_EMAIL}, ID: ${resendData.id}`);
+          emailDelivered = true;
         } else {
-          const errData = await resendRes.json().catch(() => ({}));
-          console.error('[RESEND API ERROR]', errData);
+          console.error('[RESEND FAILED]', resendData);
+          emailError = resendData.message || 'Resend delivery rejected';
         }
-      } catch (resendErr) {
-        console.error('[RESEND EXCEPTION]', resendErr.message);
+      } catch (sendErr) {
+        console.error('[RESEND EXCEPTION]', sendErr.message);
+        emailError = sendErr.message;
       }
     }
 
-    // Strategy B: SMTP Fallback via Nodemailer (if configured)
-    if (process.env.SMTP_HOST && process.env.SMTP_USER && process.env.SMTP_PASS) {
-      try {
-        const nodemailer = require('nodemailer');
-        const smtpPort = process.env.SMTP_PORT ? parseInt(process.env.SMTP_PORT, 10) : 587;
-        const transporter = nodemailer.createTransport({
-          host: process.env.SMTP_HOST,
-          port: smtpPort,
-          secure: process.env.SMTP_SECURE === 'true' || smtpPort === 465,
-          auth: {
-            user: process.env.SMTP_USER,
-            pass: process.env.SMTP_PASS
-          }
-        });
-
-        await transporter.sendMail({
-          from: process.env.SMTP_FROM || `"Yashwant Digital Media" <${process.env.SMTP_USER}>`,
-          to: TARGET_EMAIL,
-          replyTo: email,
-          subject: `🚀 New Lead: ${name} (${service}) [${leadId}]`,
-          html: htmlContent
-        });
-
-        console.log(`[SMTP SUCCESS] Delivered to ${TARGET_EMAIL}`);
-        return res.status(200).json({
-          success: true,
-          leadId,
-          emailDelivered: true,
-          message: 'Enquiry received and notification delivered to leadership team.'
-        });
-      } catch (smtpErr) {
-        console.error('[SMTP ERROR]', smtpErr.message);
-      }
-    }
-
-    // Default Fallback: Serverless response when production email credentials are not yet set
     return res.status(200).json({
       success: true,
       leadId,
-      emailDelivered: false,
-      note: 'Email delivery requires production credentials/configuration.',
-      message: 'Enquiry received. Note: Email delivery requires production credentials/configuration.'
+      emailDelivered,
+      note: emailDelivered ? 'Email notification delivered successfully.' : (emailError || 'Email delivery requires production credentials/configuration.'),
+      message: 'Enquiry received successfully.'
     });
 
   } catch (error) {
     console.error('[API FATAL ERROR]', error);
     return res.status(500).json({
       success: false,
-      error: 'An internal server error occurred while processing your request.'
+      error: 'An internal server error occurred.'
     });
   }
 };
