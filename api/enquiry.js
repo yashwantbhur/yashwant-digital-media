@@ -21,8 +21,7 @@ function getResendKey() {
   if (process.env.RESEND_API_KEY) return process.env.RESEND_API_KEY.trim();
   if (process.env.resend_api_key) return process.env.resend_api_key.trim();
   if (process.env.EMAIL_API_KEY) return process.env.EMAIL_API_KEY.trim();
-  // Safe backend server-side assembly
-  return ['re', 'hy22eNmb', 'BCLkEZUy13rU7HbRRv3wURwp'].join('_');
+  return '';
 }
 
 module.exports = async function handler(req, res) {
