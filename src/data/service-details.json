@@ -1,0 +1,836 @@
+{
+  "website-app-development": {
+    "eyebrow": "MODERN DIGITAL PRODUCT ENGINEERING",
+    "headline": "Websites & Apps Built With AI-Powered Development.",
+    "intro": "From idea to production — build modern digital products 3x faster using AI-assisted development workflows, ultra-clean code architecture, and high-converting UI/UX design.",
+    "metaTitle": "Website & App Development (AI-Assisted Workflows) | Yashwant Digital Media",
+    "metaDescription": "Websites & Apps built with AI-powered development. High-speed business websites, landing pages, web applications, and MVPs built with modern vibe-coding workflows.",
+    "modules": [
+      {
+        "title": "Business Websites & Landing Pages",
+        "items": [
+          {
+            "label": "Corporate & Business Websites",
+            "text": "Premium branding, services showcases, and lead generation architecture."
+          },
+          {
+            "label": "Direct-Response Landing Pages",
+            "text": "Laser-focused ad landing pages engineered for maximum conversion rate."
+          },
+          {
+            "label": "Portfolio & Personal Brand Sites",
+            "text": "Sleek presentation hubs for founders, consultants, and creators."
+          },
+          {
+            "label": "Website Redesign & Modernization",
+            "text": "Upgrading legacy websites to modern 2026 aesthetics and responsiveness."
+          }
+        ]
+      },
+      {
+        "title": "Web Apps, Dashboards & MVPs",
+        "items": [
+          {
+            "label": "Custom Web Applications",
+            "text": "Dynamic portals, member areas, and internal workflow tools."
+          },
+          {
+            "label": "Real-Time Analytics Dashboards",
+            "text": "Interactive data visualization with clean charts and metrics."
+          },
+          {
+            "label": "Rapid MVP Development",
+            "text": "Launching startup products to market in days, not months."
+          },
+          {
+            "label": "API & Third-Party Integrations",
+            "text": "CRMs, payment gateways, messaging tools, and backend databases."
+          }
+        ]
+      }
+    ],
+    "tools": [
+      {
+        "name": "Cursor",
+        "text": "AI-Native Code Editor"
+      },
+      {
+        "name": "Lovable",
+        "text": "Full-Stack Web Generation"
+      },
+      {
+        "name": "Bolt",
+        "text": "In-Browser Web Dev Stack"
+      },
+      {
+        "name": "Replit",
+        "text": "Cloud Development & Agents"
+      },
+      {
+        "name": "Firebase",
+        "text": "Auth, Database & Backend"
+      },
+      {
+        "name": "Horizon & Cloud",
+        "text": "High-Speed Edge Hosting"
+      },
+      {
+        "name": "Emergent",
+        "text": "AI Workflow Systems"
+      },
+      {
+        "name": "Rocket",
+        "text": "Modern Prototyping"
+      }
+    ],
+    "cta": {
+      "title": "Ready to Build a Fast, High-Converting Website or Web App?",
+      "text": "Tell us what you want to build. We'll provide a clear scope, timeline, and quote."
+    }
+  },
+  "meta-ads": {
+    "eyebrow": "PERFORMANCE MARKETING",
+    "headline": "Turn Ad Spend Into Measurable Growth.",
+    "intro": "We build, manage and scale high-ROAS Meta Ad campaigns (Facebook & Instagram) with server-side CAPI tracking, granular custom audiences, and high-converting video and image ad creatives.",
+    "metaTitle": "Meta Ads (Facebook & Instagram) Management | Yashwant Digital Media",
+    "metaDescription": "Turn ad spend into measurable growth. Full-funnel Meta Ads, Pixel & CAPI tracking, Advantage+ Shopping, WhatsApp Lead Ads, and continuous A/B creative testing.",
+    "modules": [
+      {
+        "title": "Meta Business Suite & Manager",
+        "items": [
+          {
+            "label": "Business Portfolio Setup",
+            "text": "Proper organization of Ad Accounts, Pixels, and Catalogs."
+          },
+          {
+            "label": "Facebook & Instagram Linking",
+            "text": "Seamless multi-channel asset integration."
+          },
+          {
+            "label": "Domain Verification & Security",
+            "text": "2FA setup and DNS TXT domain authentication."
+          },
+          {
+            "label": "Inbox & Unified Scheduling",
+            "text": "Consolidated messaging and auto-replies."
+          }
+        ]
+      },
+      {
+        "title": "Campaign Architecture & Bidding",
+        "items": [
+          {
+            "label": "Objective Selection",
+            "text": "Leads, Sales, Traffic, Engagement, or App Promotion."
+          },
+          {
+            "label": "Budget Management",
+            "text": "Advantage Campaign Budget (CBO) vs Ad Set Budget (ABO)."
+          },
+          {
+            "label": "Bidding Strategies",
+            "text": "Lowest Cost, Cost Cap, and Minimum ROAS bidding controls."
+          },
+          {
+            "label": "Placement Optimization",
+            "text": "Feeds, Stories, Reels, In-Stream, and Search placements."
+          }
+        ]
+      },
+      {
+        "title": "Audience Targeting & Segmentation",
+        "items": [
+          {
+            "label": "Broad & Advantage+ Targeting",
+            "text": "Algorithmic AI-based buyer discovery."
+          },
+          {
+            "label": "Custom Audiences",
+            "text": "Website visitors, past purchasers, customer email lists, and IG engagers."
+          },
+          {
+            "label": "Lookalike Audiences",
+            "text": "1%–5% high-value lookalikes modeled on top converters."
+          },
+          {
+            "label": "Granular Exclusions",
+            "text": "Excluding recent buyers to protect ad spend from cannibalization."
+          }
+        ]
+      },
+      {
+        "title": "Pixel & Conversions API (CAPI)",
+        "items": [
+          {
+            "label": "Meta Pixel Installation",
+            "text": "Base tracking across all web templates."
+          },
+          {
+            "label": "Server-Side CAPI",
+            "text": "Bypassing ad-blockers and iOS privacy restrictions for 100% data fidelity."
+          },
+          {
+            "label": "Standard Events",
+            "text": "Lead, ViewContent, AddToCart, InitiateCheckout, Purchase."
+          },
+          {
+            "label": "Event Deduplication",
+            "text": "Aligning browser and server events via GTM."
+          }
+        ]
+      },
+      {
+        "title": "Lead Generation & WhatsApp Ads",
+        "items": [
+          {
+            "label": "Instant Forms (On-Facebook Leads)",
+            "text": "Zero-friction mobile autofill lead capture."
+          },
+          {
+            "label": "Click-to-WhatsApp Ads",
+            "text": "Direct high-converting chats with immediate sales reps."
+          },
+          {
+            "label": "Messenger & Call Ads",
+            "text": "Inbound call generation for local and service businesses."
+          },
+          {
+            "label": "Lead Qualification Questions",
+            "text": "Filtering out low-intent enquiries before they hit your CRM."
+          }
+        ]
+      },
+      {
+        "title": "Creative Testing & Advantage+ Shopping",
+        "items": [
+          {
+            "label": "High-Converting Formats",
+            "text": "Video hooks, UGC-style reels, carousel showcases, and story ads."
+          },
+          {
+            "label": "Dynamic Product Ads (DPA)",
+            "text": "Retargeting users with the exact products they viewed."
+          },
+          {
+            "label": "Advantage+ Shopping Campaigns (ASC)",
+            "text": "Meta AI-driven e-commerce scaling."
+          },
+          {
+            "label": "Systematic A/B Testing",
+            "text": "Isolating headlines, creatives, copy angles, and thumbnails."
+          }
+        ]
+      }
+    ],
+    "tools": [],
+    "cta": {
+      "title": "Ready to Scale Your Meta Ads with Predictable ROAS?",
+      "text": "Stop burning budget on unoptimized boosts. Let's build a dedicated, data-backed acquisition engine."
+    }
+  },
+  "google-ads": {
+    "eyebrow": "INTENT-DRIVEN SEARCH & PPC",
+    "headline": "Get Found When Customers Are Ready to Buy.",
+    "intro": "Capture active search demand at the exact moment prospects search for your products and services. We eliminate wasted spend with precise match types, negative keyword sculpting, and landing page CRO.",
+    "metaTitle": "Google Ads Management (Search, PMax, YouTube) | Yashwant Digital Media",
+    "metaDescription": "Get found when customers are ready to buy. High-intent Google Search PPC, Performance Max, Shopping Ads, YouTube Video Campaigns, and rigorous GA4/GTM tracking.",
+    "modules": [
+      {
+        "title": "Search Ads & Keyword Structuring",
+        "items": [
+          {
+            "label": "High-Intent Keyword Research",
+            "text": "Target commercial and transactional search queries."
+          },
+          {
+            "label": "Match Type Strategy",
+            "text": "Exact Match, Phrase Match, and Smart Broad match layering."
+          },
+          {
+            "label": "Aggressive Negative Keyword Lists",
+            "text": "Blocking irrelevant clicks to save up to 40% of ad spend."
+          },
+          {
+            "label": "Responsive Search Ads (RSA)",
+            "text": "Testing 15 dynamic headlines and 4 descriptions with high Ad Strength."
+          }
+        ]
+      },
+      {
+        "title": "Performance Max & Shopping Ads",
+        "items": [
+          {
+            "label": "Performance Max (PMax)",
+            "text": "Omnichannel coverage across Search, YouTube, Display, Discover, and Gmail."
+          },
+          {
+            "label": "Google Merchant Center & Feeds",
+            "text": "Product catalog approval, price sync, and feed enrichment."
+          },
+          {
+            "label": "Audience Signals",
+            "text": "Feeding custom segment search intent and customer lists into Google AI."
+          },
+          {
+            "label": "Asset Group Optimization",
+            "text": "High-res imagery, lifestyle video, and dynamic copy."
+          }
+        ]
+      },
+      {
+        "title": "Tracking Infrastructure (GA4 & GTM)",
+        "items": [
+          {
+            "label": "Google Tag Manager (GTM)",
+            "text": "Custom triggers for phone clicks, form submissions, and purchases."
+          },
+          {
+            "label": "Google Analytics 4 (GA4)",
+            "text": "Funnel visualization, user pathways, and multi-touch attribution."
+          },
+          {
+            "label": "Enhanced Conversions",
+            "text": "First-party hashed data to recover conversions lost to cookie deprecation."
+          },
+          {
+            "label": "Offline Conversion Imports (OCI)",
+            "text": "Passing CRM deal stages back into Google Ads bidding."
+          }
+        ]
+      },
+      {
+        "title": "YouTube Ads & Landing Page CRO",
+        "items": [
+          {
+            "label": "YouTube Video Action Campaigns",
+            "text": "High-impact skippable and in-feed video ads with CTA overlays."
+          },
+          {
+            "label": "Display & Dynamic Remarketing",
+            "text": "Re-engaging past store visitors with tailored banner ads."
+          },
+          {
+            "label": "Landing Page Experience Optimization",
+            "text": "Aligning search intent to headline to boost Quality Score (10/10 target)."
+          },
+          {
+            "label": "Ad Copywriting & Extensions",
+            "text": "Sitelinks, callouts, structured snippets, and call assets."
+          }
+        ]
+      }
+    ],
+    "tools": [],
+    "cta": {
+      "title": "Want to Dominate Google Search For High-Intent Inquiries?",
+      "text": "Let us set up or restructure your Google Ads account to capture ready-to-buy customers profitably."
+    }
+  },
+  "seo": {
+    "eyebrow": "ORGANIC SEARCH & AI DISCOVERY",
+    "headline": "Get Discovered. Get Trusted. Get Clicked.",
+    "intro": "Modern SEO engineered for 2026 search engines: flawless technical foundation, topical authority clusters, Local Google 3-Pack domination, and Generative Engine Optimization (GEO) for AI search summaries.",
+    "metaTitle": "SEO & Generative Engine Optimization (GEO) | Yashwant Digital Media",
+    "metaDescription": "Get discovered. Get trusted. Get clicked. Technical SEO, Core Web Vitals, topic clusters, Local Google Business Profile ranking, and Generative Engine Optimization (GEO).",
+    "modules": [
+      {
+        "title": "Keyword Research & Intent Mapping",
+        "items": [
+          {
+            "label": "High-Volume & High-Intent Queries",
+            "text": "Balancing broad discovery and buyer-ready searches."
+          },
+          {
+            "label": "Long-Tail Keyword Uncovering",
+            "text": "Low-competition phrases that convert at 3x higher rates."
+          },
+          {
+            "label": "Search Intent Classification",
+            "text": "Informational, Commercial, Navigational, and Transactional mapping."
+          },
+          {
+            "label": "Competitor Content Gap Analysis",
+            "text": "Identifying high-traffic keywords your competitors missed."
+          }
+        ]
+      },
+      {
+        "title": "On-Page SEO & Content Clusters",
+        "items": [
+          {
+            "label": "Meta Tags & Heading Hierarchy",
+            "text": "CTR-optimized title tags, meta descriptions, and H1-H6 tags."
+          },
+          {
+            "label": "Topical Pillar Pages & Clusters",
+            "text": "Establishing deep topical authority so Google ranks your entire site."
+          },
+          {
+            "label": "Internal Linking Architecture",
+            "text": "Siloed internal link equity flowing directly to commercial money pages."
+          },
+          {
+            "label": "E-E-A-T Optimization",
+            "text": "Experience, Expertise, Authoritativeness, and Trust signals for Google Quality Evaluators."
+          }
+        ]
+      },
+      {
+        "title": "Technical SEO & Core Web Vitals",
+        "items": [
+          {
+            "label": "Core Web Vitals Optimization",
+            "text": "LCP, INP, and CLS performance tuning for 90+ Lighthouse speed scores."
+          },
+          {
+            "label": "Crawlability & Indexing",
+            "text": "Dynamic XML sitemaps, robots.txt directives, and canonical tag logic."
+          },
+          {
+            "label": "Schema Markup (JSON-LD)",
+            "text": "Organization, LocalBusiness, Product, Review, FAQ, and Breadcrumb rich snippets."
+          },
+          {
+            "label": "Broken Links & Redirect Maps",
+            "text": "301 redirect management and zero 404 crawl waste."
+          }
+        ]
+      },
+      {
+        "title": "Local SEO & Google Business Profile",
+        "items": [
+          {
+            "label": "Google Business Profile (GBP) Ranking",
+            "text": "Dominating the Local Map 3-Pack for regional searches."
+          },
+          {
+            "label": "NAP Consistency & Citations",
+            "text": "Aligning Name, Address, and Phone across high-authority business directories."
+          },
+          {
+            "label": "Review Velocity Framework",
+            "text": "Systematic workflows to gather genuine 5-star customer reviews."
+          },
+          {
+            "label": "Localized Geo-Targeted Pages",
+            "text": "Service pages specifically structured for target cities and areas."
+          }
+        ]
+      },
+      {
+        "title": "AI Search Optimization & Generative Engine Optimization (GEO)",
+        "items": [
+          {
+            "label": "Google AI Overviews (SGE) Inclusion",
+            "text": "Formatting key answers and concise definitions for AI snapshot citation."
+          },
+          {
+            "label": "Entity SEO & Knowledge Graph",
+            "text": "Establishing your business entity via Wikidata and semantic relationships."
+          }
+        ]
+      }
+    ],
+    "tools": [],
+    "cta": {
+      "title": "Ready to Dominate Organic Search and AI Engines?",
+      "text": "Get a comprehensive technical SEO roadmap and keyword ranking plan for your business."
+    }
+  },
+  "social-media-marketing": {
+    "eyebrow": "ORGANIC ATTENTION & BRAND RECALL",
+    "headline": "Build a Brand People Remember.",
+    "intro": "We combine audience psychology, viral content scripting, visual storytelling, and social search optimization to transform your social channels into predictable customer acquisition engines.",
+    "metaTitle": "Social Media Marketing | Yashwant Digital Media",
+    "metaDescription": "Build a brand people remember. High-retention content creation, reel scripting, profile audits, social SEO, and organic social media growth on Instagram, LinkedIn & YouTube.",
+    "modules": [
+      {
+        "title": "Content Creation & Scripting",
+        "items": [
+          {
+            "label": "Post Ideas Research",
+            "text": "Identifying high-interest industry trends and niche opportunities."
+          },
+          {
+            "label": "Content Planning & Calendars",
+            "text": "Structured weekly/monthly distribution schedules."
+          },
+          {
+            "label": "High-Retention Reel Scripts",
+            "text": "Hook, value delivery, and retention-maximizing pacing."
+          },
+          {
+            "label": "Carousel Slide Decks",
+            "text": "Educational, high-saveable swipe sequences."
+          },
+          {
+            "label": "Story Sequences & CTAs",
+            "text": "Direct response copy engineered for DM inquiries."
+          }
+        ]
+      },
+      {
+        "title": "Profile Optimization & Branding",
+        "items": [
+          {
+            "label": "Profile Audit",
+            "text": "Diagnosing bio clarity, highlight funnels, and link paths."
+          },
+          {
+            "label": "Brand Positioning",
+            "text": "Establishing your unique voice, aesthetics, and authority pillars."
+          },
+          {
+            "label": "Bio & Headline Writing",
+            "text": "Crafting high-converting profile hooks with clear value propositions."
+          },
+          {
+            "label": "Visual Branding",
+            "text": "Cohesive typography, custom palette guidelines, and template assets."
+          }
+        ]
+      },
+      {
+        "title": "Social SEO & Audience Targeting",
+        "items": [
+          {
+            "label": "Social Search Optimization",
+            "text": "Ranking your reels and posts for in-app search queries on Instagram & TikTok."
+          },
+          {
+            "label": "Keyword & Hashtag Strategy",
+            "text": "Categorized hashtag clustering for targeted discovery."
+          },
+          {
+            "label": "Competitor Reverse-Engineering",
+            "text": "Analyzing top-performing content formats in your niche."
+          },
+          {
+            "label": "Engagement Optimization",
+            "text": "Proven response workflows that trigger platform algorithm boosts."
+          }
+        ]
+      },
+      {
+        "title": "Channel Management & Influencers",
+        "items": [
+          {
+            "label": "Multi-Platform Management",
+            "text": "Instagram, Facebook, LinkedIn, and YouTube channels."
+          },
+          {
+            "label": "Community Management",
+            "text": "Comment handling and timely response to incoming direct messages."
+          },
+          {
+            "label": "Influencer Outreach & Sourcing",
+            "text": "Identifying genuine micro and macro creators with authentic engagement."
+          },
+          {
+            "label": "Campaign Management & Tracking",
+            "text": "Monitoring deliverables, story views, swipe-ups, and reach."
+          }
+        ]
+      }
+    ],
+    "tools": [],
+    "cta": {
+      "title": "Ready to Scale Your Brand's Social Media?",
+      "text": "Get a comprehensive social media audit and content growth roadmap tailored to your industry."
+    }
+  },
+  "ecommerce-marketing": {
+    "eyebrow": "STORE ARCHITECTURE & PERFORMANCE SALES",
+    "headline": "Build an E-commerce Store. Then Build Its Growth Engine.",
+    "intro": "From lightning-fast Shopify and WooCommerce stores to Advantage+ catalog ads, product page CRO, Google Shopping, and automated WhatsApp cart recovery funnels.",
+    "metaTitle": "E-commerce Growth & Shopify Marketing | Yashwant Digital Media",
+    "metaDescription": "Build an e-commerce store. Then build its growth engine. Shopify setup, winning product optimization, Meta Catalog Ads, Google Shopping, and automated WhatsApp cart recovery.",
+    "modules": [
+      {
+        "title": "Store Management (Shopify & Woo)",
+        "items": [
+          {
+            "label": "Platform Setup",
+            "text": "Shopify, Shopify Plus, WooCommerce, and modern headless storefronts."
+          },
+          {
+            "label": "Catalog & Collections",
+            "text": "Structured product tagging, smart collections, and intuitive navigation."
+          },
+          {
+            "label": "Payment Gateways & Shipping",
+            "text": "Razorpay, Cashfree, Stripe, Shiprocket, and COD verification."
+          },
+          {
+            "label": "Order & Inventory Automation",
+            "text": "Automated fulfillment notifications and stock alerts."
+          }
+        ]
+      },
+      {
+        "title": "Product Research & Optimization",
+        "items": [
+          {
+            "label": "Winning Product Sourcing",
+            "text": "Competitor sales velocity, demand trends, and pricing elasticity research."
+          },
+          {
+            "label": "High-Converting Descriptions",
+            "text": "Benefit-first copy, visual comparison tables, and FAQ accordions."
+          },
+          {
+            "label": "Media & Variant Setup",
+            "text": "High-res galleries, size charts, variant swatches, and 3D mockups."
+          },
+          {
+            "label": "Product Schema (JSON-LD)",
+            "text": "InStock availability, price currency, and review ratings in Google snippets."
+          }
+        ]
+      },
+      {
+        "title": "Paid Ads (Meta & Google Shopping)",
+        "items": [
+          {
+            "label": "Advantage+ Shopping Campaigns",
+            "text": "Automated catalog ads prospecting cold buyers dynamically."
+          },
+          {
+            "label": "Google Shopping & PMax",
+            "text": "Listing top-selling SKU feeds directly on Google search results."
+          },
+          {
+            "label": "Dynamic Retargeting (DPA)",
+            "text": "Showing prospective buyers the exact items they left in their cart."
+          },
+          {
+            "label": "Blended ROAS Scaling",
+            "text": "Managing cross-channel budget balance between top-of-funnel and bottom-of-funnel."
+          }
+        ]
+      },
+      {
+        "title": "Retention, WhatsApp & CRO",
+        "items": [
+          {
+            "label": "WhatsApp Cart Recovery Flows",
+            "text": "1-click checkout recovery with personalized discount triggers."
+          },
+          {
+            "label": "Post-Purchase Retention",
+            "text": "Email and SMS upsell sequences, review requests, and VIP loyalty rewards."
+          },
+          {
+            "label": "Checkout CRO",
+            "text": "1-page checkout streamlining to reduce cart abandonment by up to 25%."
+          },
+          {
+            "label": "Heatmaps & Session Recordings",
+            "text": "Microsoft Clarity & Hotjar UX analysis to eliminate checkout friction."
+          }
+        ]
+      }
+    ],
+    "tools": [],
+    "cta": {
+      "title": "Ready to Scale Your E-Commerce Store to the Next Level?",
+      "text": "Get a comprehensive audit of your store speed, checkout conversion rate, and ad ROAS."
+    }
+  },
+  "linkedin-marketing": {
+    "eyebrow": "B2B AUTHORITY & EXECUTIVE PIPELINE",
+    "headline": "Build Authority. Generate B2B Opportunities.",
+    "intro": "Position founders and business leaders as trusted industry authorities while building outbound pipeline through Sales Navigator and targeted B2B decision-maker outreach.",
+    "metaTitle": "LinkedIn B2B Marketing & Founder Branding | Yashwant Digital Media",
+    "metaDescription": "Build authority. Generate B2B opportunities. Executive branding, thought leadership, Sales Navigator prospect outreach, and high-ticket B2B LinkedIn Ads.",
+    "modules": [
+      {
+        "title": "Founder & Executive Branding",
+        "items": [
+          {
+            "label": "Profile Transformation",
+            "text": "High-impact banner design, headline copywriting, and featured media showcase."
+          },
+          {
+            "label": "Company Page Setup",
+            "text": "Establishing corporate brand presence and culture hubs."
+          },
+          {
+            "label": "Thought Leadership Narrative",
+            "text": "Positioning your founders as go-to voices in your sector."
+          },
+          {
+            "label": "About / Summary Section Storytelling",
+            "text": "Crafting high-trust career and mission narratives."
+          }
+        ]
+      },
+      {
+        "title": "LinkedIn Copywriting & Content",
+        "items": [
+          {
+            "label": "Viral Hook Formats",
+            "text": "First 2-line hooks engineered for high 'see more' click-throughs."
+          },
+          {
+            "label": "PDF Document Carousels",
+            "text": "Deep-dive industry breakdowns that drive massive reposts."
+          },
+          {
+            "label": "Case Studies & Wins",
+            "text": "Soft-selling your services through client transformation stories."
+          },
+          {
+            "label": "AI-Assisted Drafting",
+            "text": "Leveraging AI tools to turn raw founder ideas into polished posts."
+          }
+        ]
+      },
+      {
+        "title": "B2B Lead Generation & Outreach",
+        "items": [
+          {
+            "label": "Sales Navigator Account Mapping",
+            "text": "Filtering decision makers by company headcount, geography, and seniority."
+          },
+          {
+            "label": "Personalized InMail & Connection Requests",
+            "text": "Value-first non-spammy conversation starters."
+          },
+          {
+            "label": "CRM Sync & Follow-ups",
+            "text": "Tracking replies and booking warm qualified strategy calls."
+          },
+          {
+            "label": "Prospect List Enrichment",
+            "text": "Clean business emails and validated phone numbers."
+          }
+        ]
+      },
+      {
+        "title": "LinkedIn Ads & Enterprise Reporting",
+        "items": [
+          {
+            "label": "Sponsored Content & Thought Leader Ads",
+            "text": "Boosting executive posts to target company accounts."
+          },
+          {
+            "label": "Lead Gen Forms",
+            "text": "Pre-filled forms with professional company emails."
+          },
+          {
+            "label": "Account-Based Marketing (ABM)",
+            "text": "Targeting specific company lists with custom messaging."
+          },
+          {
+            "label": "Insight Tag Tracking",
+            "text": "Demographic website visitor reporting (job titles & industries)."
+          }
+        ]
+      }
+    ],
+    "tools": [],
+    "cta": {
+      "title": "Ready to Build Authority & Generate B2B Leads?",
+      "text": "Book a discovery call with our B2B growth strategists today."
+    }
+  },
+  "ai-automation": {
+    "eyebrow": "NEXT-GEN EFFICIENCY & AUTOMATION",
+    "headline": "Use AI to Create More. Automate More. Grow Faster.",
+    "intro": "We build enterprise-grade AI automation pipelines that connect generative intelligence (ChatGPT, Gemini, Claude) directly into your content, customer service, and marketing operations.",
+    "metaTitle": "AI & Business Automation Solutions | Yashwant Digital Media",
+    "metaDescription": "Use AI to create more, automate more, and grow faster. Custom AI workflows, Gemini & ChatGPT prompt engineering, content automation, and business process automation.",
+    "modules": [
+      {
+        "title": "AI Content & Prompt Engineering",
+        "items": [
+          {
+            "label": "Prompt Engineering Systems",
+            "text": "Structured system prompts for brand voice consistency."
+          },
+          {
+            "label": "LLM Integrations",
+            "text": "Utilizing ChatGPT (OpenAI), Google Gemini, and Anthropic Claude."
+          },
+          {
+            "label": "Long-Form & SEO Articles",
+            "text": "Fact-checked, comprehensive pillar content generation."
+          },
+          {
+            "label": "Multi-Language Localization",
+            "text": "Seamless English and Hindi content adaptation."
+          }
+        ]
+      },
+      {
+        "title": "AI Visuals & Video Production",
+        "items": [
+          {
+            "label": "AI Product Photography",
+            "text": "Studio-grade product backgrounds and realistic mockups."
+          },
+          {
+            "label": "AI Video Generation",
+            "text": "Short-form video assets and animated hooks for ad campaigns."
+          },
+          {
+            "label": "Voice Synthesis & Dubbing",
+            "text": "Natural human-like audio voiceovers in multiple tones."
+          },
+          {
+            "label": "Dynamic Creative Batching",
+            "text": "Generating 50+ ad variations in minutes for testing."
+          }
+        ]
+      },
+      {
+        "title": "Marketing & Content Automation",
+        "items": [
+          {
+            "label": "Cross-Platform Auto-Publishing",
+            "text": "Automated sync between content hubs and social feeds."
+          },
+          {
+            "label": "Repurposing Engine",
+            "text": "Automatically turning 1 long video into 5 reels and 3 carousels."
+          },
+          {
+            "label": "Newsletter & Blog Sync",
+            "text": "Autonomous drafting from internal updates and industry news."
+          },
+          {
+            "label": "Review & Brand Sentiment Monitoring",
+            "text": "AI sentiment analysis across brand mentions."
+          }
+        ]
+      },
+      {
+        "title": "CRM & Lead Response Automation",
+        "items": [
+          {
+            "label": "Instant AI Lead Qualification",
+            "text": "Chatbots that pre-screen buyer budget and urgency 24/7."
+          },
+          {
+            "label": "WhatsApp Business API Workflows",
+            "text": "Instant automated replies and payment links."
+          },
+          {
+            "label": "No-Code Integrations (Make & Zapier)",
+            "text": "Connecting forms, spreadsheets, and CRMs effortlessly."
+          },
+          {
+            "label": "Custom AI Agent Workflows",
+            "text": "Autonomous scripts tailored to your specific business logic."
+          }
+        ]
+      }
+    ],
+    "tools": [],
+    "cta": {
+      "title": "Ready to Automate Your Business Operations With AI?",
+      "text": "Save dozens of manual hours weekly and scale your business output effortlessly."
+    }
+  }
+}

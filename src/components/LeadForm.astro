@@ -1,0 +1,136 @@
+---
+// Posts to /api/enquiry (the same secured Vercel function the current site uses).
+import Icon from './Icon.astro';
+import { services, budgets, waLink } from '../data/site';
+---
+<form id="lead-form" class="grid-cols-1 card grid gap-4 p-6 sm:grid-cols-2 sm:p-8" novalidate data-wa={waLink('')}>
+  <label class="grid gap-1.5 text-sm">
+    <span class="text-muted">Your name *</span>
+    <input class="field" name="name" autocomplete="name" required minlength="2" maxlength="100" placeholder="Rahul Sharma" />
+  </label>
+  <label class="grid gap-1.5 text-sm">
+    <span class="text-muted">Phone / WhatsApp *</span>
+    <input class="field" name="phone" type="tel" autocomplete="tel" required maxlength="25" placeholder="+91 98765 43210" />
+  </label>
+  <label class="grid gap-1.5 text-sm">
+    <span class="text-muted">Email *</span>
+    <input class="field" name="email" type="email" autocomplete="email" required maxlength="254" placeholder="you@company.com" />
+  </label>
+  <label class="grid gap-1.5 text-sm">
+    <span class="text-muted">Company / brand</span>
+    <input class="field" name="company" autocomplete="organization" maxlength="150" placeholder="Optional" />
+  </label>
+  <label class="grid gap-1.5 text-sm">
+    <span class="text-muted">What do you need? *</span>
+    <select class="field" name="service" required>
+      <option value="">Choose a service</option>
+      {services.map((s) => <option value={s.title}>{s.title}</option>)}
+      <option value="Not sure / Full growth plan">Not sure / Full growth plan</option>
+    </select>
+  </label>
+  <label class="grid gap-1.5 text-sm">
+    <span class="text-muted">Budget</span>
+    <select class="field" name="budget">
+      <option value="">Select a range</option>
+      {budgets.map((b) => <option value={b}>{b}</option>)}
+    </select>
+  </label>
+  <label class="grid gap-1.5 text-sm sm:col-span-2">
+    <span class="text-muted">Tell us about your goal</span>
+    <textarea class="field min-h-28 resize-y" name="message" maxlength="3000" placeholder="e.g. I want more leads for my clinic from Google and Instagram."></textarea>
+  </label>
+
+  <!-- Honeypot: hidden from people, bots fill it -->
+  <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+  <div class="flex flex-col gap-3 sm:col-span-2 sm:flex-row sm:items-center sm:justify-between">
+    <p class="text-xs text-muted">By submitting you agree to be contacted about your enquiry.</p>
+    <button type="submit" class="btn-accent">
+      <span data-label>Send enquiry</span> <Icon name="arrow" class="size-4" />
+    </button>
+  </div>
+  <p data-status role="status" aria-live="polite" class="text-sm sm:col-span-2"></p>
+</form>
+
+<div id="lead-done" class="card hidden p-8 text-center">
+  <div class="mx-auto grid size-12 place-items-center rounded-full bg-accent text-accent-fg"><Icon name="check" /></div>
+  <h3 data-title class="mt-5 text-2xl font-semibold">Thank you! We'll be in touch soon.</h3>
+  <p data-text class="mx-auto mt-2 max-w-md text-muted">Your enquiry is saved. Want a faster reply? Message us on WhatsApp.</p>
+  <p data-ref class="mt-3 font-mono text-xs text-accent"></p>
+  <a data-wa href={waLink()} target="_blank" rel="noopener noreferrer" class="btn-wa mt-6"><Icon name="whatsapp" class="size-4" /> Continue on WhatsApp</a>
+</div>
+
+<script>
+  const form = document.getElementById('lead-form') as HTMLFormElement | null;
+  const done = document.getElementById('lead-done');
+  const startedAt = Date.now();
+
+  if (form && done) {
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const btn = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const label = btn.querySelector<HTMLElement>('[data-label]')!;
+
+    // Pre-select the service when arriving from a service page (/contact?service=Meta%20Ads).
+    const wanted = new URLSearchParams(location.search).get('service');
+    const select = form.elements.namedItem('service') as HTMLSelectElement | null;
+    if (wanted && select && [...select.options].some((o) => o.value === wanted)) select.value = wanted;
+
+    const say = (msg: string, isError = true) => {
+      status.textContent = msg;
+      status.className = `text-sm sm:col-span-2 ${isError ? 'text-red-400' : 'text-muted'}`;
+    };
+
+    const showDone = (opts: { ok: boolean; leadId?: string; waText: string }) => {
+      form.classList.add('hidden');
+      done.classList.remove('hidden');
+      const wa = done.querySelector<HTMLAnchorElement>('[data-wa]')!;
+      wa.href = form.dataset.wa + encodeURIComponent(opts.waText);
+      if (opts.leadId) done.querySelector('[data-ref]')!.textContent = `Reference: ${opts.leadId}`;
+      if (!opts.ok) {
+        done.querySelector('[data-title]')!.textContent = 'Almost there — please send it on WhatsApp';
+        done.querySelector('[data-text]')!.textContent =
+          'We could not save your enquiry online right now. Tap below; your details are already filled in, just press send.';
+      }
+      done.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    };
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const data = Object.fromEntries(new FormData(form)) as Record<string, string>;
+
+      if ((data.name ?? '').trim().length < 2) return say('Please enter your name.');
+      const digits = (data.phone ?? '').replace(/\D/g, '');
+      if (digits.length < 10 || digits.length > 15) return say('Please enter a valid phone number.');
+      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(data.email ?? '')) return say('Please enter a valid email.');
+      if (!data.service) return say('Please choose a service.');
+
+      const waText = `Hi Yashwant Digital Media, I just sent an enquiry.\n\nName: ${data.name}\nPhone: ${data.phone}\nEmail: ${data.email}\nService: ${data.service}\nBudget: ${data.budget}\nGoal: ${data.message || '-'}`;
+
+      btn.disabled = true;
+      label.textContent = 'Sending…';
+      say('', false);
+
+      try {
+        const res = await fetch('/api/enquiry', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({ ...data, sourceUrl: location.href, formTimestamp: String(startedAt) }),
+        });
+        const result = await res.json().catch(() => ({}));
+        if (res.ok && result.success !== false) {
+          showDone({ ok: true, leadId: result.leadId, waText });
+          window.dispatchEvent(new CustomEvent('ydm:lead', { detail: { service: data.service } }));
+        } else if (res.status === 400) {
+          say(result.error || 'Please check your details and try again.');
+        } else {
+          showDone({ ok: false, waText });
+        }
+      } catch {
+        showDone({ ok: false, waText });
+      } finally {
+        btn.disabled = false;
+        label.textContent = 'Send enquiry';
+      }
+    });
+  }
+</script>

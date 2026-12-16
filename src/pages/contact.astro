@@ -1,0 +1,59 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import LeadForm from '../components/LeadForm.astro';
+import Icon from '../components/Icon.astro';
+import { site, waLink } from '../data/site';
+
+const channels = [
+  { icon: 'phone', label: 'Call', value: site.phoneDisplay, href: `tel:${site.phone}`, external: false },
+  { icon: 'whatsapp', label: 'WhatsApp', value: site.phoneDisplay, href: waLink(), external: true },
+  { icon: 'mail', label: 'Email', value: site.email, href: `mailto:${site.email}`, external: false },
+  { icon: 'instagram', label: 'Instagram', value: '@yashwantdigitalmedia', href: site.instagram, external: true },
+  { icon: 'facebook', label: 'Facebook', value: site.name, href: site.facebook, external: true },
+];
+---
+<Base
+  title="Contact | Yashwant Digital Media — Start Your Project"
+  description="Talk to Yashwant Digital Media about your website, ads, SEO, social media or AI automation project. Call, WhatsApp, email or send an enquiry."
+>
+  <PageHero
+    eyebrow="Contact"
+    title="Let's discuss your next project."
+    intro="Whether you need a high-converting website, Meta & Google Ads, SEO or AI automation, tell us what you want to build."
+    crumbs={[{ label: 'Contact' }]}
+  />
+
+  <section class="container-x py-16 sm:py-24">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-[1fr_1.6fr]">
+      <div>
+        <h2 class="text-2xl font-semibold">Reach us directly</h2>
+        <p class="mt-2 text-sm text-muted">Pick whichever is easiest for you.</p>
+        <ul class="mt-8 space-y-3">
+          {channels.map((c) => (
+            <li>
+              <a
+                href={c.href}
+                {...(c.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                class="card group flex items-center gap-4 p-4"
+              >
+                <span class="grid size-11 shrink-0 place-items-center rounded-xl bg-ink-3 text-accent"><Icon name={c.icon} /></span>
+                <span class="min-w-0 flex-1">
+                  <span class="block text-xs text-muted">{c.label}</span>
+                  <span class="block truncate font-medium">{c.value}</span>
+                </span>
+                <Icon name="arrowUpRight" class="size-4 text-muted transition-colors group-hover:text-accent" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <h2 class="text-2xl font-semibold">Send an enquiry</h2>
+        <p class="mb-6 mt-2 text-sm text-muted">Share your requirements and we'll get back with a plan.</p>
+        <LeadForm />
+      </div>
+    </div>
+  </section>
+</Base>

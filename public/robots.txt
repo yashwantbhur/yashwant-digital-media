@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /api/
+
+# TODO: update the domain once it is connected
+Sitemap: https://yashwantdigitalmedia.com/sitemap-index.xml

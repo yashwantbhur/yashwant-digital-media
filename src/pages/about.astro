@@ -1,0 +1,89 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import Icon from '../components/Icon.astro';
+import { pillars, operatingPrinciples } from '../data/site';
+---
+<Base
+  title="About | Yashwant Digital Media — Marketing, Technology & AI Under One Roof"
+  description="Yashwant Digital Media is a growth partner uniting performance marketing, clean web engineering and AI automation to deliver measurable business results."
+>
+  <PageHero
+    eyebrow="About us"
+    title="We help businesses build their digital future."
+    intro="Yashwant Digital Media is a growth partner uniting performance marketing, clean web engineering and AI automation to deliver measurable business results."
+    crumbs={[{ label: 'About' }]}
+  />
+
+  <!-- Mission + founder -->
+  <section class="container-x py-20 sm:py-28">
+    <div class="grid grid-cols-1 gap-10 lg:grid-cols-[1.3fr_1fr] lg:gap-16">
+      <div class="reveal">
+        <p class="eyebrow">Our mission</p>
+        <blockquote class="mt-6 text-3xl font-medium leading-snug sm:text-4xl">
+          “To help businesses use modern digital technology to <span class="text-accent">attract customers</span>, build brands and grow sustainably.”
+        </blockquote>
+        <p class="mt-8 max-w-xl leading-relaxed text-muted">
+          Growth shouldn't be split between designers who don't understand analytics and developers who don't understand
+          customer acquisition. We bring every piece together, so your website, ads, content and data all pull in the same direction.
+        </p>
+      </div>
+
+      <!-- Founder card: replace the placeholder with a real photo (public/images/founder.jpg) -->
+      <figure class="card reveal overflow-hidden">
+        <div class="relative grid aspect-[4/3] place-items-center overflow-hidden bg-ink">
+          <div class="grid-lines absolute inset-0"></div>
+          <div class="absolute size-56 rounded-full bg-accent/15 blur-3xl"></div>
+          <span class="relative grid size-24 place-items-center rounded-full border border-line bg-ink-2 text-3xl font-semibold text-accent">Y</span>
+        </div>
+        <figcaption class="p-6">
+          <p class="text-lg font-semibold">Yashwant</p>
+          <p class="text-sm text-muted">Founder, Yashwant Digital Media</p>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- Five pillars -->
+  <section class="border-y border-line bg-ink-2/40 py-20 sm:py-28">
+    <div class="container-x">
+      <div class="reveal max-w-2xl">
+        <p class="eyebrow">How we're built</p>
+        <h2 class="mt-3 text-3xl font-semibold sm:text-5xl">Five disciplines, one team.</h2>
+      </div>
+      <div class="mt-12 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
+        {pillars.map((p) => (
+          <div class="card reveal p-6">
+            <span class="grid size-11 place-items-center rounded-xl bg-ink-3 text-accent"><Icon name={p.icon} /></span>
+            <h3 class="mt-8 text-lg font-semibold">{p.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{p.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Principles -->
+  <section class="container-x py-20 sm:py-28">
+    <div class="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.6fr]">
+      <div class="reveal">
+        <p class="eyebrow">How we work</p>
+        <h2 class="mt-3 text-3xl font-semibold sm:text-5xl">Our operating principles.</h2>
+      </div>
+      <ol class="divide-y divide-line border-y border-line">
+        {operatingPrinciples.map((p, i) => (
+          <li class="reveal flex gap-6 py-7">
+            <span class="font-mono text-sm text-accent">0{i + 1}</span>
+            <div>
+              <h3 class="text-xl font-semibold">{p.title}</h3>
+              <p class="mt-2 leading-relaxed text-muted">{p.text}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <CtaBanner title="Let's build something that grows." text="Ready to work with a dedicated digital growth partner? Reach out directly." />
+</Base>

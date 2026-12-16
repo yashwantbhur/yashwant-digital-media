@@ -1,0 +1,58 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import Icon from '../../components/Icon.astro';
+import { services, process } from '../../data/site';
+---
+<Base
+  title="Services | Yashwant Digital Media — Websites, Ads, SEO, Social & AI"
+  description="Explore every service from Yashwant Digital Media: websites & apps, Meta Ads, Google Ads, SEO, social media, e-commerce growth, LinkedIn B2B and AI automation."
+>
+  <PageHero
+    eyebrow="Services"
+    title="One team for every part of your growth."
+    intro="Pick a single service or let us run the whole system: website, traffic, tracking and automation, all built to work together."
+    crumbs={[{ label: 'Services' }]}
+  />
+
+  <section class="container-x py-20 sm:py-24">
+    <div class="grid grid-cols-1 gap-4 md:grid-cols-2">
+      {services.map((s, i) => (
+        <a href={`/services/${s.slug}`} class="card reveal group flex flex-col gap-6 p-6 sm:flex-row sm:p-8">
+          <span class="grid size-14 shrink-0 place-items-center rounded-2xl bg-ink-3 text-accent"><Icon name={s.icon} class="size-6" /></span>
+          <div class="flex-1">
+            <div class="flex items-start justify-between gap-4">
+              <h2 class="text-2xl font-semibold">{s.title}</h2>
+              <span class="font-mono text-xs text-muted">0{i + 1}</span>
+            </div>
+            <p class="mt-2 leading-relaxed text-muted">{s.blurb}</p>
+            <ul class="mt-5 flex flex-wrap gap-1.5">
+              {s.tags.map((t) => <li class="rounded-full border border-line px-2.5 py-1 text-xs text-muted">{t}</li>)}
+            </ul>
+            <span class="mt-6 inline-flex items-center gap-1.5 text-sm font-medium text-accent">
+              Explore service <Icon name="arrow" class="size-4 transition-transform group-hover:translate-x-1" />
+            </span>
+          </div>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-ink-2/40 py-20 sm:py-24">
+    <div class="container-x">
+      <h2 class="reveal text-3xl font-semibold sm:text-4xl">How every engagement runs</h2>
+      <ol class="mt-10 grid grid-cols-1 gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        {process.map((p) => (
+          <li class="reveal bg-ink p-7">
+            <span class="font-mono text-sm text-accent">{p.step}</span>
+            <h3 class="mt-6 text-lg font-semibold">{p.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{p.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <CtaBanner title="Not sure which service you need?" text="Tell us your goal. We'll recommend the right mix, and tell you honestly if you don't need something." />
+</Base>

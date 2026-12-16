@@ -1,0 +1,42 @@
+---
+import { getCollection, render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBanner from '../../components/CtaBanner.astro';
+import { site } from '../../data/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { id: post.id }, props: { post } }));
+}
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const fmt = (d: Date) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.data.title,
+  description: post.data.description,
+  datePublished: post.data.date.toISOString(),
+  dateModified: (post.data.updated ?? post.data.date).toISOString(),
+  author: { '@type': 'Organization', name: post.data.author },
+  publisher: { '@type': 'Organization', name: site.name },
+  mainEntityOfPage: new URL(`/blog/${post.id}`, Astro.site).href,
+};
+---
+<Base title={`${post.data.title} | ${site.name}`} description={post.data.description} schema={schema} ogType="article">
+  <PageHero
+    eyebrow={post.data.category}
+    title={post.data.title}
+    intro={`${fmt(post.data.date)} · ${post.data.author}`}
+    crumbs={[{ href: '/blog', label: 'Blog' }, { label: post.data.title }]}
+  />
+  <section class="container-x py-16 sm:py-20">
+    <article class="article mx-auto max-w-3xl">
+      <Content />
+    </article>
+  </section>
+  <CtaBanner title="Want help putting this into action?" text="Tell us about your business and we'll suggest the right next step." />
+</Base>

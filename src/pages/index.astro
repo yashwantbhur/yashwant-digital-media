@@ -1,0 +1,262 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import LeadForm from '../components/LeadForm.astro';
+import { site, services, process, principles, faqs, waLink } from '../data/site';
+
+const platforms = ['Meta Ads', 'Google Ads', 'GA4', 'Shopify', 'WooCommerce', 'LinkedIn', 'YouTube', 'WhatsApp Business', 'ChatGPT', 'Claude', 'Gemini', 'Google Business Profile'];
+
+const stack = [
+  { label: 'Website', note: 'Fast, mobile-first, built to convert', icon: 'code' },
+  { label: 'Traffic', note: 'Meta, Google, SEO & social', icon: 'target' },
+  { label: 'Tracking', note: 'GA4, Pixel & CAPI set up right', icon: 'chart' },
+  { label: 'Automation', note: 'AI follow-ups & workflows', icon: 'bolt' },
+];
+
+const concepts = [
+  { tag: 'E-commerce · Meta Ads', title: 'Fashion brand: store speed-up + Advantage+ campaigns', text: 'A blueprint for cutting checkout drop-off and scaling profitable catalog ads.' },
+  { tag: 'Local SEO · Google Ads', title: 'Clinic: ranking in the Google 3-pack', text: 'Business Profile optimisation, local landing pages and call-focused search ads.' },
+  { tag: 'B2B · LinkedIn', title: 'Advisory firm: founder-led lead engine', text: 'Profile rebrand, weekly content pillars and targeted outreach for consultations.' },
+];
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'ProfessionalService',
+      name: site.name,
+      url: 'https://yashwantdigitalmedia.com/',
+      telephone: site.phone,
+      email: site.email,
+      areaServed: 'IN',
+      sameAs: [site.instagram, site.facebook],
+    },
+    {
+      '@type': 'FAQPage',
+      mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    },
+  ],
+};
+---
+<Base
+  title="Yashwant Digital Media | Websites, Ads, SEO & AI for Growing Businesses"
+  description="Yashwant Digital Media helps businesses grow with high-converting websites, Meta & Google Ads, SEO, social media and AI automation — one team, measurable results."
+  schema={schema}
+>
+  <!-- ============ HERO ============ -->
+  <section class="relative isolate overflow-hidden">
+    <div class="hero-glow absolute inset-0 -z-10"></div>
+    <div class="grid-lines absolute inset-0 -z-10"></div>
+
+    <div class="container-x grid grid-cols-1 items-center gap-14 pb-20 pt-16 sm:pt-24 lg:grid-cols-[1.15fr_1fr] lg:pb-28">
+      <div>
+        <p class="inline-flex items-center gap-2 rounded-full border border-line bg-ink-2/70 px-3 py-1.5 text-xs text-muted">
+          <span class="relative flex size-2"><span class="absolute inline-flex size-full animate-ping rounded-full bg-accent opacity-60"></span><span class="relative inline-flex size-2 rounded-full bg-accent"></span></span>
+          Taking new projects
+        </p>
+        <h1 class="mt-6 text-[2.6rem] font-semibold leading-[1.02] sm:text-6xl lg:text-7xl">
+          We build digital that <span class="text-accent">grows</span> your business.
+        </h1>
+        <p class="mt-6 max-w-xl text-lg leading-relaxed text-muted">
+          High-converting websites, ROI-focused Meta & Google Ads, SEO and AI automation —
+          planned, built and run by one team, so attention turns into enquiries and sales.
+        </p>
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a href="#contact" class="btn-accent !px-6 !py-3.5">Get a free growth plan <Icon name="arrow" class="size-4" /></a>
+          <a href={waLink()} target="_blank" rel="noopener noreferrer" class="btn-ghost !px-6 !py-3.5"><Icon name="whatsapp" class="size-4" /> Chat on WhatsApp</a>
+        </div>
+        <p class="mt-6 text-sm text-muted">
+          Or call <a href={`tel:${site.phone}`} class="text-fg underline decoration-line underline-offset-4 hover:decoration-accent">{site.phoneDisplay}</a>
+        </p>
+      </div>
+
+      <!-- Hero visual: the growth system (illustrative, no fake numbers) -->
+      <div class="card relative p-5 shadow-2xl shadow-black/50 sm:p-6" aria-label="How our growth system fits together">
+        <div class="flex items-center justify-between">
+          <p class="eyebrow">Your growth system</p>
+          <span class="rounded-full border border-line px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-muted">One team</span>
+        </div>
+        <ol class="mt-5 space-y-2.5">
+          {stack.map((s, i) => (
+            <li class="flex items-center gap-4 rounded-2xl border border-line bg-ink p-4">
+              <span class="grid size-10 shrink-0 place-items-center rounded-xl bg-ink-3 text-accent"><Icon name={s.icon} /></span>
+              <div class="min-w-0 flex-1">
+                <p class="font-medium">{s.label}</p>
+                <p class="truncate text-sm text-muted">{s.note}</p>
+              </div>
+              <span class="font-mono text-xs text-muted">0{i + 1}</span>
+            </li>
+          ))}
+        </ol>
+        <div class="mt-4 flex items-center justify-between rounded-2xl bg-accent px-4 py-3.5 text-accent-fg">
+          <span class="font-medium">= Predictable enquiries & sales</span>
+          <Icon name="arrowUpRight" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PLATFORM MARQUEE ============ -->
+  <section aria-label="Platforms we work with" class="border-y border-line py-5">
+    <div class="overflow-hidden [mask-image:linear-gradient(to_right,transparent,#000_10%,#000_90%,transparent)]">
+      <div class="marquee-track flex w-max gap-10 pr-10">
+        {[...platforms, ...platforms].map((p, i) => (
+          <span class="whitespace-nowrap text-sm text-muted" aria-hidden={i >= platforms.length ? 'true' : undefined}>
+            <span class="mr-10 text-accent">✦</span>{p}
+          </span>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ SERVICES BENTO ============ -->
+  <section id="services" class="container-x scroll-mt-20 py-24 sm:py-32">
+    <div class="reveal flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div>
+        <p class="eyebrow">Services</p>
+        <h2 class="mt-3 max-w-2xl text-4xl font-semibold sm:text-5xl">Everything your business needs to grow online.</h2>
+      </div>
+      <p class="max-w-sm text-muted">Pick one service or let us run the full system. Either way, it's built to work together.</p>
+    </div>
+
+    <div class="grid-cols-1 mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {services.map((s, i) => (
+        <a
+          href={`/services/${s.slug}`}
+          class:list={[
+            'card reveal group flex flex-col p-6',
+            i === 0 && 'lg:col-span-2 lg:row-span-2 lg:p-8',
+            i === 1 && 'lg:col-span-2',
+          ]}
+        >
+          <div class="flex items-start justify-between">
+            <span class:list={['grid place-items-center rounded-xl bg-ink-3 text-accent', i === 0 ? 'size-14' : 'size-11']}>
+              <Icon name={s.icon} class={i === 0 ? 'size-7' : 'size-5'} />
+            </span>
+            <Icon name="arrowUpRight" class="size-5 text-muted transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent" />
+          </div>
+          <h3 class:list={['mt-auto pt-10 font-semibold', i === 0 ? 'text-3xl sm:text-4xl' : 'text-xl']}>{s.title}</h3>
+          <p class:list={['mt-2 leading-relaxed text-muted', i === 0 ? 'max-w-md text-base' : 'text-sm']}>{s.blurb}</p>
+          <ul class="mt-5 flex flex-wrap gap-1.5">
+            {s.tags.map((t) => <li class="rounded-full border border-line px-2.5 py-1 text-xs text-muted">{t}</li>)}
+          </ul>
+        </a>
+      ))}
+    </div>
+  </section>
+
+  <!-- ============ PROCESS ============ -->
+  <section id="process" class="scroll-mt-20 border-y border-line bg-ink-2/40 py-24 sm:py-32">
+    <div class="container-x">
+      <div class="reveal max-w-2xl">
+        <p class="eyebrow">How we work</p>
+        <h2 class="mt-3 text-4xl font-semibold sm:text-5xl">From first call to steady growth.</h2>
+      </div>
+      <ol class="grid-cols-1 mt-14 grid gap-px overflow-hidden rounded-[var(--radius-card)] border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        {process.map((p) => (
+          <li class="reveal bg-ink p-7">
+            <span class="font-mono text-sm text-accent">{p.step}</span>
+            <h3 class="mt-8 text-xl font-semibold">{p.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{p.text}</p>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- ============ WORK (concepts until real case studies are ready) ============ -->
+  <section id="work" class="container-x scroll-mt-20 py-24 sm:py-32">
+    <div class="reveal flex flex-col justify-between gap-6 md:flex-row md:items-end">
+      <div>
+        <p class="eyebrow">Work</p>
+        <h2 class="mt-3 max-w-2xl text-4xl font-semibold sm:text-5xl">Growth blueprints we build.</h2>
+      </div>
+      <div class="max-w-sm">
+        <p class="text-sm text-muted">These are concept blueprints showing our approach. Real client case studies are being added soon.</p>
+        <a href="/work" class="mt-3 inline-flex items-center gap-1.5 text-sm font-medium text-accent">See all work <Icon name="arrow" class="size-4" /></a>
+      </div>
+    </div>
+
+    <div class="grid-cols-1 mt-14 grid gap-4 md:grid-cols-3">
+      {concepts.map((c, i) => (
+        <article class="card reveal group overflow-hidden">
+          <div class="relative aspect-[4/3] overflow-hidden border-b border-line bg-ink">
+            <div class="absolute inset-0 grid-lines opacity-60"></div>
+            <div
+              class="absolute -bottom-10 -right-10 size-48 rounded-full blur-3xl transition-transform duration-500 group-hover:scale-125"
+              style={`background: color-mix(in oklab, var(--color-accent) ${22 - i * 5}%, transparent)`}
+            ></div>
+            <span class="absolute left-4 top-4 rounded-full bg-ink/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-muted backdrop-blur">Concept</span>
+            <span class="absolute bottom-4 left-4 font-mono text-5xl font-semibold text-fg/10">0{i + 1}</span>
+          </div>
+          <div class="p-6">
+            <p class="text-xs text-accent">{c.tag}</p>
+            <h3 class="mt-2 text-lg font-semibold leading-snug">{c.title}</h3>
+            <p class="mt-2 text-sm leading-relaxed text-muted">{c.text}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <!-- ============ PRINCIPLES ============ -->
+  <section class="container-x pb-24 sm:pb-32">
+    <div class="grid-cols-1 grid gap-4 lg:grid-cols-[1fr_2fr]">
+      <div class="reveal card flex flex-col justify-between bg-accent p-8 text-accent-fg hover:!bg-accent">
+        <p class="font-mono text-xs uppercase tracking-[0.18em] opacity-70">Why us</p>
+        <h2 class="mt-10 text-3xl font-semibold leading-tight sm:text-4xl">Marketing + tech + AI, under one roof.</h2>
+      </div>
+      <div class="grid-cols-1 grid gap-4 sm:grid-cols-2">
+        {principles.map((p) => (
+          <div class="card reveal p-6">
+            <span class="grid size-8 place-items-center rounded-full bg-ink-3 text-accent"><Icon name="check" class="size-4" /></span>
+            <h3 class="mt-5 font-semibold">{p.title}</h3>
+            <p class="mt-1.5 text-sm leading-relaxed text-muted">{p.text}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ FAQ ============ -->
+  <section id="faq" class="scroll-mt-20 border-t border-line py-24 sm:py-32">
+    <div class="grid-cols-1 container-x grid gap-12 lg:grid-cols-[1fr_1.6fr]">
+      <div class="reveal">
+        <p class="eyebrow">FAQ</p>
+        <h2 class="mt-3 text-4xl font-semibold sm:text-5xl">Questions, answered.</h2>
+        <p class="mt-4 text-muted">Still unsure? <a href={waLink()} target="_blank" rel="noopener noreferrer" class="text-fg underline decoration-accent underline-offset-4">Ask us on WhatsApp</a>.</p>
+      </div>
+      <div class="divide-y divide-line border-y border-line">
+        {faqs.map((f) => (
+          <details class="group py-5">
+            <summary class="flex items-center justify-between gap-6 text-lg font-medium">
+              {f.q}
+              <span class="faq-plus grid size-8 shrink-0 place-items-center rounded-full border border-line transition-transform duration-300"><Icon name="plus" class="size-4" /></span>
+            </summary>
+            <p class="mt-3 max-w-2xl leading-relaxed text-muted">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact" class="relative isolate scroll-mt-20 overflow-hidden border-t border-line py-24 sm:py-32">
+    <div class="hero-glow absolute inset-0 -z-10 rotate-180"></div>
+    <div class="grid-cols-1 container-x grid gap-12 lg:grid-cols-[1fr_1.5fr]">
+      <div class="reveal">
+        <p class="eyebrow">Start a project</p>
+        <h2 class="mt-3 text-4xl font-semibold sm:text-5xl">Have a business idea? Let's build it.</h2>
+        <p class="mt-4 text-muted">Tell us what you want to achieve. We'll reply with a clear plan, not a sales pitch.</p>
+        <ul class="mt-8 space-y-3 text-sm">
+          <li><a href={`tel:${site.phone}`} class="inline-flex items-center gap-3 hover:text-accent"><Icon name="phone" class="size-4 text-accent" /> {site.phoneDisplay}</a></li>
+          <li><a href={waLink()} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-3 hover:text-accent"><Icon name="whatsapp" class="size-4 text-accent" /> WhatsApp us</a></li>
+          <li><a href={`mailto:${site.email}`} class="inline-flex items-center gap-3 break-all hover:text-accent"><Icon name="mail" class="size-4 shrink-0 text-accent" /> {site.email}</a></li>
+        </ul>
+      </div>
+      <div class="reveal">
+        <LeadForm />
+      </div>
+    </div>
+  </section>
+</Base>

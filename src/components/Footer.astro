@@ -1,0 +1,51 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { site, services, waLink } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="border-t border-line pb-28 pt-16 md:pb-12">
+  <div class="grid-cols-1 container-x grid gap-12 md:grid-cols-[1.4fr_1fr_1fr]">
+    <div class="max-w-sm">
+      <Logo />
+      <p class="mt-4 text-sm leading-relaxed text-muted">
+        Websites, ads, SEO and AI automation for businesses that want measurable growth.
+      </p>
+      <div class="mt-6 flex gap-2">
+        <a href={site.instagram} target="_blank" rel="noopener noreferrer" aria-label="Instagram" class="grid size-10 place-items-center rounded-full border border-line hover:border-fg/40"><Icon name="instagram" class="size-4" /></a>
+        <a href={site.facebook} target="_blank" rel="noopener noreferrer" aria-label="Facebook" class="grid size-10 place-items-center rounded-full border border-line hover:border-fg/40"><Icon name="facebook" class="size-4" /></a>
+        <a href={waLink()} target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" class="grid size-10 place-items-center rounded-full border border-line hover:border-fg/40"><Icon name="whatsapp" class="size-4" /></a>
+      </div>
+    </div>
+
+    <div>
+      <p class="eyebrow">Services</p>
+      <ul class="mt-4 space-y-2.5 text-sm text-muted">
+        {services.map((s) => <li><a href={`/services/${s.slug}`} class="hover:text-fg">{s.title}</a></li>)}
+      </ul>
+    </div>
+
+    <div>
+      <p class="eyebrow">Contact</p>
+      <ul class="mt-4 space-y-2.5 text-sm text-muted">
+        <li><a href={`tel:${site.phone}`} class="hover:text-fg">{site.phoneDisplay}</a></li>
+        <li><a href={`mailto:${site.email}`} class="break-all hover:text-fg">{site.email}</a></li>
+        <li class="pt-3"><a href="/blog" class="hover:text-fg">Blog</a></li>
+        <li><a href="/privacy-policy" class="hover:text-fg">Privacy Policy</a></li>
+        <li><a href="/terms-conditions" class="hover:text-fg">Terms & Conditions</a></li>
+        <li><button type="button" data-consent-open class="hover:text-fg">Cookie settings</button></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="container-x mt-14 flex flex-col justify-between gap-2 border-t border-line pt-6 text-xs text-muted sm:flex-row">
+    <p>© {year} {site.name}. All rights reserved.</p>
+    <p>India · Serving businesses worldwide</p>
+  </div>
+</footer>
+
+<!-- Mobile sticky action bar -->
+<div class="fixed inset-x-3 bottom-3 z-50 grid grid-cols-2 gap-2 rounded-2xl border border-line bg-ink/90 p-2 backdrop-blur-xl md:hidden">
+  <a href={`tel:${site.phone}`} class="btn-ghost !py-3"><Icon name="phone" class="size-4" /> Call</a>
+  <a href={waLink()} target="_blank" rel="noopener noreferrer" class="btn-wa !py-3"><Icon name="whatsapp" class="size-4" /> WhatsApp</a>
+</div>

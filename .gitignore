@@ -4,22 +4,24 @@
 .env.production
 .env*.local
 
-# Database & Lead Data Storage
-data/
-data/leads.json
-leads/
+# Old local lead storage (root only: src/data/ holds site content and IS committed)
+/data/
+/leads/
 
 # Dependencies & Build Artefacts
 node_modules/
 dist/
 build/
+.astro/
 *.zip
 
 # Vercel & Deployment
-.vercel
 .vercel/
-scratch/
-*.zip
+/scratch/
+
+# Local notes & tool config
+/TODO.md
+/.claude/
 
 # System & Editor files
 .DS_Store

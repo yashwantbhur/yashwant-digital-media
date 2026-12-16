@@ -1,0 +1,63 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { waLink } from '../data/site';
+
+const nav = [
+  { href: '/services', label: 'Services' },
+  { href: '/work', label: 'Work' },
+  { href: '/about', label: 'About' },
+  { href: '/blog', label: 'Blog' },
+  { href: '/contact', label: 'Contact' },
+];
+const path = Astro.url.pathname.replace(/\/$/, '');
+const isActive = (href: string) => path === href || path.startsWith(href + '/');
+---
+<header class="sticky top-0 z-50 border-b border-transparent backdrop-blur-xl transition-colors [&.scrolled]:border-line [&.scrolled]:bg-ink/75" id="site-header">
+  <div class="container-x flex h-16 items-center justify-between gap-6">
+    <Logo />
+
+    <nav aria-label="Main" class="hidden md:block">
+      <ul class="flex items-center gap-1 text-sm text-muted">
+        {nav.map((item) => (
+          <li><a href={item.href} aria-current={isActive(item.href) ? "page" : undefined} class="rounded-full px-3.5 py-2 transition-colors hover:bg-ink-2 hover:text-fg aria-[current=page]:text-fg aria-[current=page]:bg-ink-2">{item.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2">
+      <a href={waLink()} target="_blank" rel="noopener noreferrer" class="btn-ghost hidden !py-2 sm:inline-flex">
+        <Icon name="whatsapp" class="size-4" /> WhatsApp
+      </a>
+      <a href="/contact" class="btn-accent !py-2">Start a project</a>
+      <button type="button" class="grid size-10 place-items-center rounded-full border border-line md:hidden" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu" id="menu-btn">
+        <Icon name="menu" />
+      </button>
+    </div>
+  </div>
+
+  <div id="mobile-menu" class="hidden border-t border-line bg-ink md:hidden">
+    <ul class="container-x flex flex-col py-3">
+      {nav.map((item) => (
+        <li><a href={item.href} class="block py-3 text-lg">{item.label}</a></li>
+      ))}
+    </ul>
+  </div>
+</header>
+
+<script>
+  const header = document.getElementById('site-header');
+  const btn = document.getElementById('menu-btn');
+  const menu = document.getElementById('mobile-menu');
+
+  const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 8);
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+
+  const setOpen = (open: boolean) => {
+    menu?.classList.toggle('hidden', !open);
+    btn?.setAttribute('aria-expanded', String(open));
+  };
+  btn?.addEventListener('click', () => setOpen(menu?.classList.contains('hidden') ?? false));
+  menu?.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+</script>
