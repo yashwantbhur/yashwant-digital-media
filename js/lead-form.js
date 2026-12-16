@@ -46,6 +46,8 @@
       // Clear previous error states
       const formGroups = form.querySelectorAll('.form-group');
       formGroups.forEach(group => group.classList.remove('has-error'));
+      const submitError = form.querySelector('.form-submit-error');
+      if (submitError) submitError.textContent = '';
 
       const nameInput = form.querySelector('[name="name"]');
       const companyInput = form.querySelector('[name="company"]');
@@ -172,16 +174,24 @@
             alert(`Thank you! Your enquiry has been received. Reference ID: ${leadId}`);
             form.reset();
           }
+        } else if (response.status === 400) {
+          // The visitor can fix this: keep the form and show the server's message.
+          showFormMessage(form, submitBtn, result.error || 'Please check your details and try again.');
         } else {
           throw new Error(result.error || 'Server responded with an error');
         }
       } catch (err) {
         console.warn('[LEAD SUBMISSION FALLBACK] Server error or offline mode:', err.message);
 
-        // Fallback: Display success screen with immediate 1-click WhatsApp sync
+        // Fallback: the enquiry was NOT recorded, so say so and hand over to WhatsApp.
         if (successContainer) {
           form.style.display = 'none';
           successContainer.classList.add('active');
+
+          const heading = successContainer.querySelector('h3');
+          if (heading) heading.textContent = 'Almost there — please send it on WhatsApp';
+          const note = successContainer.querySelector('p');
+          if (note) note.textContent = 'We could not save your enquiry online right now. Tap the button below — your details are already filled in, just press send.';
 
           const waActionBtn = successContainer.querySelector('.success-wa-btn');
           if (waActionBtn) {
@@ -197,6 +207,22 @@
         }
       }
     });
+  }
+
+  function showFormMessage(form, submitBtn, message) {
+    let box = form.querySelector('.form-submit-error');
+    if (!box) {
+      box = document.createElement('p');
+      box.className = 'form-submit-error';
+      box.setAttribute('role', 'alert');
+      box.style.cssText = 'color:#ff6b6b; font-size:0.9rem; margin-top:0.75rem;';
+      if (submitBtn && submitBtn.parentNode) {
+        submitBtn.parentNode.insertBefore(box, submitBtn.nextSibling);
+      } else {
+        form.appendChild(box);
+      }
+    }
+    box.textContent = message;
   }
 
   function showError(inputElement, message) {

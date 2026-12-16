@@ -232,6 +232,7 @@
   });
 
   if (caseModalClose) caseModalClose.addEventListener('click', closeCaseModal);
+  document.querySelectorAll('.js-case-modal-cta').forEach(link => link.addEventListener('click', closeCaseModal));
   if (caseModal) {
     caseModal.addEventListener('click', (e) => {
       if (e.target === caseModal) closeCaseModal();
