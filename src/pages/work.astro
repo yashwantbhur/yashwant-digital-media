@@ -1,0 +1,77 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBanner from '../components/CtaBanner.astro';
+import { concepts, workFilters } from '../data/site';
+---
+<Base
+  title="Work | Yashwant Digital Media — Growth Blueprints"
+  description="See how Yashwant Digital Media approaches websites, e-commerce, ads, SEO and AI projects through our growth blueprints."
+>
+  <PageHero
+    eyebrow="Work"
+    title="Growth blueprints we build."
+    intro="These concept blueprints show how we approach websites, e-commerce, ads, SEO and AI projects. Real client case studies are being added soon."
+    crumbs={[{ label: 'Work' }]}
+  />
+
+  <section class="container-x py-16 sm:py-20">
+    <div class="flex flex-wrap gap-2" role="group" aria-label="Filter projects" id="work-filters">
+      {workFilters.map((f, i) => (
+        <button
+          type="button"
+          data-filter={f.id}
+          aria-pressed={i === 0 ? 'true' : 'false'}
+          class="rounded-full border border-line px-4 py-2 text-sm text-muted transition-colors hover:text-fg aria-pressed:border-accent aria-pressed:bg-accent aria-pressed:text-accent-fg"
+        >{f.label}</button>
+      ))}
+    </div>
+
+    <div class="mt-10 grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3" id="work-grid">
+      {concepts.map((c, i) => (
+        <article class="card group flex flex-col overflow-hidden" data-category={c.filter}>
+          <div class="relative aspect-[16/10] overflow-hidden border-b border-line bg-ink">
+            <div class="grid-lines absolute inset-0 opacity-60"></div>
+            <div
+              class="absolute -bottom-12 -right-12 size-52 rounded-full blur-3xl transition-transform duration-500 group-hover:scale-125"
+              style={`background: color-mix(in oklab, var(--color-accent) ${24 - (i % 3) * 6}%, transparent)`}
+            ></div>
+            <span class="absolute left-4 top-4 rounded-full bg-ink/80 px-2.5 py-1 font-mono text-[10px] uppercase tracking-widest text-muted backdrop-blur">Concept</span>
+            <span class="absolute bottom-4 left-5 text-2xl font-semibold text-fg/80">{c.name}</span>
+          </div>
+          <div class="flex flex-1 flex-col p-6">
+            <p class="text-xs text-accent">{c.category}</p>
+            <p class="mt-2 leading-relaxed text-muted">{c.summary}</p>
+            <ul class="mt-4 flex flex-wrap gap-1.5">
+              {c.tags.map((t) => <li class="rounded-full border border-line px-2.5 py-1 text-xs text-muted">{t}</li>)}
+            </ul>
+            <details class="mt-auto pt-6">
+              <summary class="inline-flex items-center gap-2 text-sm font-medium text-fg hover:text-accent">
+                <span class="faq-plus grid size-6 place-items-center rounded-full border border-line text-xs transition-transform">+</span>
+                Challenge & approach
+              </summary>
+              <dl class="mt-4 space-y-3 text-sm leading-relaxed">
+                <div><dt class="font-medium">The challenge</dt><dd class="text-muted">{c.challenge}</dd></div>
+                <div><dt class="font-medium">Our approach</dt><dd class="text-muted">{c.approach}</dd></div>
+              </dl>
+            </details>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <CtaBanner title="Want a blueprint like this for your business?" text="Share your goal and we'll map out the right system for you." />
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('#work-filters [data-filter]');
+  const cards = document.querySelectorAll<HTMLElement>('#work-grid [data-category]');
+  buttons.forEach((btn) =>
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      cards.forEach((c) => (c.hidden = f !== 'all' && c.dataset.category !== f));
+    }),
+  );
+</script>

@@ -1,6 +1,0 @@
-# Robots.txt for Yashwant Digital Media
-User-agent: *
-Allow: /
-
-# Sitemap
-Sitemap: https://yashwantdigitalmedia.com/sitemap.xml

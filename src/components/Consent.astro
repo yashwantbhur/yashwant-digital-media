@@ -1,0 +1,99 @@
+---
+// Cookie consent + analytics loader.
+// GA4 and Meta Pixel load ONLY after the visitor accepts, and only if their IDs
+// are set as environment variables (Vercel -> Settings -> Environment Variables):
+//   PUBLIC_GA4_ID          e.g. G-XXXXXXXXXX
+//   PUBLIC_META_PIXEL_ID   e.g. 123456789012345
+// With neither set, nothing is rendered and no banner is shown.
+const ga4 = (import.meta.env.PUBLIC_GA4_ID ?? '').trim();
+const pixel = (import.meta.env.PUBLIC_META_PIXEL_ID ?? '').trim();
+const enabled = Boolean(ga4 || pixel);
+---
+{enabled && (
+  <div
+    id="consent"
+    data-ga4={ga4}
+    data-pixel={pixel}
+    hidden
+    role="dialog"
+    aria-live="polite"
+    aria-label="Cookie consent"
+    class="fixed inset-x-3 bottom-24 z-[55] mx-auto max-w-lg rounded-2xl border border-line bg-ink-2/95 p-5 shadow-2xl shadow-black/60 backdrop-blur-xl md:bottom-5 md:left-5 md:right-auto"
+  >
+    <p class="text-sm leading-relaxed text-muted">
+      We use cookies to measure visits and improve our ads. Nothing is tracked unless you accept.{" "}
+      <a href="/privacy-policy" class="text-fg underline underline-offset-4">Privacy policy</a>
+    </p>
+    <div class="mt-4 flex gap-2">
+      <button type="button" data-consent="granted" class="btn-accent !py-2">Accept</button>
+      <button type="button" data-consent="denied" class="btn-ghost !py-2">Decline</button>
+    </div>
+  </div>
+)}
+
+<script>
+  type W = Window & { dataLayer?: unknown[]; gtag?: (...a: unknown[]) => void; fbq?: any; _fbq?: any };
+  const w = window as W;
+  const KEY = 'ydm-consent';
+  const box = document.getElementById('consent');
+
+  function loadScript(src: string) {
+    const s = document.createElement('script');
+    s.async = true;
+    s.src = src;
+    document.head.appendChild(s);
+  }
+
+  function startAnalytics(ga4: string, pixel: string) {
+    if (ga4 && !w.gtag) {
+      w.dataLayer = w.dataLayer || [];
+      w.gtag = function () { w.dataLayer!.push(arguments); };
+      w.gtag('js', new Date());
+      w.gtag('config', ga4);
+      loadScript(`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(ga4)}`);
+    }
+    if (pixel && !w.fbq) {
+      const fbq: any = function (...args: unknown[]) {
+        fbq.callMethod ? fbq.callMethod(...args) : fbq.queue.push(args);
+      };
+      fbq.push = fbq; fbq.loaded = true; fbq.version = '2.0'; fbq.queue = [];
+      w.fbq = w._fbq = fbq;
+      loadScript('https://connect.facebook.net/en_US/fbevents.js');
+      w.fbq('init', pixel);
+      w.fbq('track', 'PageView');
+    }
+  }
+
+  if (box) {
+    const ga4 = box.dataset.ga4 ?? '';
+    const pixel = box.dataset.pixel ?? '';
+    const saved = localStorage.getItem(KEY);
+
+    if (saved === 'granted') startAnalytics(ga4, pixel);
+    else if (saved !== 'denied') box.hidden = false;
+
+    box.querySelectorAll<HTMLButtonElement>('[data-consent]').forEach((b) =>
+      b.addEventListener('click', () => {
+        const choice = b.dataset.consent!;
+        localStorage.setItem(KEY, choice);
+        box.hidden = true;
+        if (choice === 'granted') startAnalytics(ga4, pixel);
+        else if (w.gtag || w.fbq) location.reload(); // withdraw: reload without trackers
+      }),
+    );
+
+    document.querySelectorAll('[data-consent-open]').forEach((b) =>
+      b.addEventListener('click', () => { box.hidden = false; }),
+    );
+
+    // Conversion event fired by the lead form after a successful enquiry.
+    window.addEventListener('ydm:lead', (e) => {
+      const service = (e as CustomEvent).detail?.service;
+      w.gtag?.('event', 'generate_lead', { service });
+      w.fbq?.('track', 'Lead', { content_name: service });
+    });
+  } else {
+    // No analytics configured: hide the footer "Cookie settings" link.
+    document.querySelectorAll<HTMLElement>('[data-consent-open]').forEach((b) => (b.closest('li') ?? b).remove());
+  }
+</script>

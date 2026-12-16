@@ -1,0 +1,14 @@
+---
+// Placeholder logo: replace with the real logo SVG when it is ready.
+interface Props { class?: string }
+const { class: cls = '' } = Astro.props;
+---
+<a href="/" class:list={['group inline-flex items-center gap-2.5', cls]} aria-label="Yashwant Digital Media home">
+  <svg viewBox="0 0 32 32" class="size-8" aria-hidden="true">
+    <rect width="32" height="32" rx="9" fill="var(--color-accent)" />
+    <path d="M9 9l7 8 7-8M16 17v7" fill="none" stroke="var(--color-accent-fg)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
+  </svg>
+  <span class="text-[15px] font-semibold leading-none tracking-tight">
+    Yashwant<span class="text-muted font-normal"> Digital Media</span>
+  </span>
+</a>

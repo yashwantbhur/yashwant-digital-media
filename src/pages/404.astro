@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { services, waLink } from '../data/site';
+---
+<Base title="Page not found | Yashwant Digital Media" description="The page you were looking for could not be found." noindex>
+  <section class="relative isolate overflow-hidden">
+    <div class="hero-glow absolute inset-0 -z-10"></div>
+    <div class="grid-lines absolute inset-0 -z-10"></div>
+    <div class="container-x py-28 text-center sm:py-36">
+      <p class="font-mono text-sm text-accent">404</p>
+      <h1 class="mx-auto mt-4 max-w-2xl text-4xl font-semibold sm:text-6xl">This page took a wrong turn.</h1>
+      <p class="mx-auto mt-5 max-w-md text-muted">The page you're looking for doesn't exist or has moved. Here are some good places to go instead.</p>
+      <div class="mt-9 flex flex-wrap justify-center gap-3">
+        <a href="/" class="btn-accent !px-6 !py-3.5">Back to home <Icon name="arrow" class="size-4" /></a>
+        <a href={waLink()} target="_blank" rel="noopener noreferrer" class="btn-ghost !px-6 !py-3.5"><Icon name="whatsapp" class="size-4" /> WhatsApp us</a>
+      </div>
+      <ul class="mx-auto mt-14 flex max-w-2xl flex-wrap justify-center gap-2">
+        {services.map((s) => <li><a href={`/services/${s.slug}`} class="block rounded-full border border-line px-3.5 py-1.5 text-sm text-muted hover:border-fg/40 hover:text-fg">{s.title}</a></li>)}
+      </ul>
+    </div>
+  </section>
+</Base>

@@ -1,0 +1,12 @@
+---
+import Base from './Base.astro';
+import PageHero from '../components/PageHero.astro';
+interface Props { title: string; metaTitle: string; description: string; updated: string; html: string }
+const { title, metaTitle, description, updated, html } = Astro.props;
+---
+<Base title={metaTitle} description={description}>
+  <PageHero eyebrow="Legal" title={title} intro={updated} crumbs={[{ label: title }]} />
+  <section class="container-x py-16 sm:py-20">
+    <article class="legal mx-auto max-w-3xl" set:html={html} />
+  </section>
+</Base>

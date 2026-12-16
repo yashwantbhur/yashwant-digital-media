@@ -1,0 +1,23 @@
+---
+import Icon from './Icon.astro';
+import { site, waLink } from '../data/site';
+interface Props { title?: string; text?: string; waText?: string; contactQuery?: string }
+const {
+  title = "Have a business idea? Let's build it.",
+  text = "Tell us what you want to achieve. We'll reply with a clear plan, not a sales pitch.",
+  waText,
+  contactQuery = '',
+} = Astro.props;
+---
+<section class="container-x py-20 sm:py-28">
+  <div class="reveal relative isolate overflow-hidden rounded-[2rem] bg-accent px-6 py-14 text-accent-fg sm:px-14 sm:py-20">
+    <div class="absolute -right-24 -top-24 -z-10 size-80 rounded-full bg-white/25 blur-3xl"></div>
+    <h2 class="max-w-3xl text-3xl font-semibold leading-tight sm:text-5xl">{title}</h2>
+    <p class="mt-4 max-w-xl text-accent-fg/75">{text}</p>
+    <div class="mt-9 flex flex-wrap gap-3">
+      <a href={`/contact${contactQuery}`} class="btn bg-accent-fg text-accent hover:opacity-90 !px-6 !py-3.5">Start your project <Icon name="arrow" class="size-4" /></a>
+      <a href={waLink(waText)} target="_blank" rel="noopener noreferrer" class="btn border border-accent-fg/25 !px-6 !py-3.5 hover:bg-accent-fg/5"><Icon name="whatsapp" class="size-4" /> WhatsApp us</a>
+      <a href={`tel:${site.phone}`} class="btn !px-4 !py-3.5 underline-offset-4 hover:underline"><Icon name="phone" class="size-4" /> {site.phoneDisplay}</a>
+    </div>
+  </div>
+</section>

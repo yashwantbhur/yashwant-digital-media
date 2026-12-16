@@ -145,7 +145,7 @@ async function saveToWebhook(lead) {
   return true;
 }
 
-module.exports = async function handler(req, res) {
+export default async function handler(req, res) {
   res.setHeader('Cache-Control', 'no-store');
 
   if (!isOriginAllowed(req)) {

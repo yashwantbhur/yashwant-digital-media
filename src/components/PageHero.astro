@@ -1,0 +1,39 @@
+---
+// Top section shared by inner pages: breadcrumbs, eyebrow, title, intro, actions.
+interface Crumb { href?: string; label: string }
+interface Props { eyebrow?: string; title: string; intro?: string; crumbs?: Crumb[] }
+const { eyebrow, title, intro, crumbs = [] } = Astro.props;
+const trail: Crumb[] = [{ href: '/', label: 'Home' }, ...crumbs];
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: trail.map((c, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: c.label,
+    ...(c.href ? { item: new URL(c.href, Astro.site).href } : {}),
+  })),
+};
+---
+<section class="relative isolate overflow-hidden border-b border-line">
+  <div class="hero-glow absolute inset-0 -z-10"></div>
+  <div class="grid-lines absolute inset-0 -z-10"></div>
+  <div class="container-x pb-16 pt-12 sm:pb-20 sm:pt-16">
+    <nav aria-label="Breadcrumb">
+      <ol class="flex flex-wrap items-center gap-2 text-xs text-muted">
+        {trail.map((c, i) => (
+          <li class="flex items-center gap-2">
+            {i > 0 && <span aria-hidden="true" class="text-line">/</span>}
+            {c.href ? <a href={c.href} class="hover:text-fg">{c.label}</a> : <span aria-current="page" class="text-fg">{c.label}</span>}
+          </li>
+        ))}
+      </ol>
+    </nav>
+    {eyebrow && <p class="eyebrow mt-10">{eyebrow}</p>}
+    <h1 class="mt-4 max-w-4xl text-4xl font-semibold leading-[1.05] sm:text-6xl">{title}</h1>
+    {intro && <p class="mt-6 max-w-2xl text-lg leading-relaxed text-muted">{intro}</p>}
+    {Astro.slots.has('default') && <div class="mt-9 flex flex-wrap gap-3"><slot /></div>}
+  </div>
+  <script type="application/ld+json" set:html={JSON.stringify(breadcrumbSchema)} />
+</section>
