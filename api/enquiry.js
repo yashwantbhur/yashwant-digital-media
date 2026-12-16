@@ -176,11 +176,14 @@ export default async function handler(req, res) {
 
     // 1. Anti-spam: honeypot and too-fast submissions get a fake success.
     const honeypot = clean(body._gotcha, 200) || clean(body._hp, 200);
-    const startedAt = Number(body.formTimestamp);
-    const tooFast = Number.isFinite(startedAt) && Date.now() - startedAt < MIN_FILL_TIME_MS;
+    // fillMs is how long the visitor spent on the form, timed by the browser itself.
+    // Comparing a browser timestamp with the server clock would drop real leads
+    // from anyone whose computer clock runs ahead.
+    const fillMs = body.fillMs === undefined || body.fillMs === '' ? NaN : Number(body.fillMs);
+    const tooFast = Number.isFinite(fillMs) && fillMs < MIN_FILL_TIME_MS;
     if (honeypot || tooFast) {
       console.warn('[SECURITY] Bot submission ignored.', honeypot ? 'honeypot' : 'too fast');
-      return res.status(200).json({ success: true, leadId, message: 'Enquiry received.' });
+      return res.status(200).json({ success: true, leadId, message: 'Enquiry received successfully.' });
     }
 
     // 2. Rate limit (best effort: per warm serverless instance).

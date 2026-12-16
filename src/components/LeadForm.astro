@@ -63,7 +63,9 @@ import { services, budgets, waLink } from '../data/site';
 <script>
   const form = document.getElementById('lead-form') as HTMLFormElement | null;
   const done = document.getElementById('lead-done');
-  const startedAt = Date.now();
+  // Measured on this page's own clock: a visitor whose computer clock is wrong
+  // must not look like a bot to the server.
+  const startedAt = performance.now();
 
   if (form && done) {
     const status = form.querySelector<HTMLElement>('[data-status]')!;
@@ -114,7 +116,7 @@ import { services, budgets, waLink } from '../data/site';
         const res = await fetch('/api/enquiry', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify({ ...data, sourceUrl: location.href, formTimestamp: String(startedAt) }),
+          body: JSON.stringify({ ...data, sourceUrl: location.href, fillMs: String(Math.round(performance.now() - startedAt)) }),
         });
         const result = await res.json().catch(() => ({}));
         if (res.ok && result.success !== false) {
