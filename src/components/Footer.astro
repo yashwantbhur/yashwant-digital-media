@@ -45,7 +45,7 @@ const year = new Date().getFullYear();
 </footer>
 
 <!-- Mobile sticky action bar -->
-<div class="fixed inset-x-3 bottom-3 z-50 grid grid-cols-2 gap-2 rounded-2xl border border-line bg-ink/90 p-2 backdrop-blur-xl md:hidden">
+<div data-placement="mobile-bar" class="fixed inset-x-3 bottom-3 z-50 grid grid-cols-2 gap-2 rounded-2xl border border-line bg-ink/90 p-2 backdrop-blur-xl md:hidden">
   <a href={`tel:${site.phone}`} class="btn-ghost !py-3"><Icon name="phone" class="size-4" /> Call</a>
   <a href={waLink()} target="_blank" rel="noopener noreferrer" class="btn-wa !py-3"><Icon name="whatsapp" class="size-4" /> WhatsApp</a>
 </div>

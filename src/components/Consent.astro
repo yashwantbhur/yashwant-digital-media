@@ -92,6 +92,23 @@ const enabled = Boolean(ga4 || pixel);
       w.gtag?.('event', 'generate_lead', { service });
       w.fbq?.('track', 'Lead', { content_name: service });
     });
+
+    // WhatsApp, call and email buttons are leads too: count every click on them.
+    // Nothing is sent unless the visitor accepted analytics (gtag/fbq exist only then).
+    document.addEventListener('click', (e) => {
+      const link = (e.target as Element | null)?.closest?.('a[href]') as HTMLAnchorElement | null;
+      if (!link) return;
+      const href = link.getAttribute('href') ?? '';
+      const method = /^https:\/\/(wa\.me|api\.whatsapp\.com)\//.test(href) ? 'whatsapp'
+        : href.startsWith('tel:') ? 'phone'
+        : href.startsWith('mailto:') ? 'email'
+        : '';
+      if (!method) return;
+      const placement = (link.closest('[data-placement]') as HTMLElement | null)?.dataset.placement
+        ?? (link.closest('header') ? 'header' : link.closest('footer') ? 'footer' : 'page');
+      w.gtag?.('event', 'contact', { method, placement, page_path: location.pathname });
+      w.fbq?.('track', 'Contact', { content_name: method, content_category: placement });
+    });
   } else {
     // No analytics configured: hide the footer "Cookie settings" link.
     document.querySelectorAll<HTMLElement>('[data-consent-open]').forEach((b) => (b.closest('li') ?? b).remove());
