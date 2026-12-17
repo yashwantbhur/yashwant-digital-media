@@ -3,6 +3,9 @@ import '../styles/global.css';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import Consent from '../components/Consent.astro';
+// Vercel Web Analytics: counts visits and page views without cookies or personal data,
+// so it runs without the consent banner. Data shows in Vercel -> project -> Analytics.
+import Analytics from '@vercel/analytics/astro';
 import { site } from '../data/site';
 // The main text font, fetched early so headings don't render first in a fallback font.
 import geistLatin from '@fontsource-variable/geist/files/geist-latin-wght-normal.woff2?url';
@@ -57,5 +60,6 @@ const ogImage = new URL('/og.png', Astro.site);
     <main id="main"><slot /></main>
     <Footer />
     <Consent />
+    <Analytics />
   </body>
 </html>
