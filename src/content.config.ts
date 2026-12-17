@@ -7,7 +7,9 @@ const blog = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/blog' }),
   schema: z.object({
     title: z.string(),
-    description: z.string().max(170),
+    // Optional shorter title for Google results (aim for 60 characters or less).
+    metaTitle: z.string().optional(),
+    description: z.string().max(160),
     date: z.coerce.date(),
     updated: z.coerce.date().optional(),
     category: z.string(),

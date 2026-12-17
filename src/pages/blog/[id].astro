@@ -12,6 +12,10 @@ export async function getStaticPaths() {
 
 const { post } = Astro.props;
 const { Content } = await render(post);
+// Keep the brand name only when the whole title still fits in a Google result.
+const short = post.data.metaTitle ?? post.data.title;
+const withBrand = `${short} | ${site.name}`;
+const pageTitle = withBrand.length <= 60 ? withBrand : short;
 const fmt = (d: Date) => d.toLocaleDateString('en-IN', { day: 'numeric', month: 'long', year: 'numeric' });
 
 const schema = {
@@ -26,7 +30,7 @@ const schema = {
   mainEntityOfPage: new URL(`/blog/${post.id}`, Astro.site).href,
 };
 ---
-<Base title={`${post.data.title} | ${site.name}`} description={post.data.description} schema={schema} ogType="article">
+<Base title={pageTitle} description={post.data.description} schema={schema} ogType="article">
   <PageHero
     eyebrow={post.data.category}
     title={post.data.title}

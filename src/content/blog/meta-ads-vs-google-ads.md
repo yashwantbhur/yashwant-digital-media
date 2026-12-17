@@ -1,5 +1,6 @@
 ---
 title: 'Meta Ads vs Google Ads: Which Should Your Business Start With?'
+metaTitle: 'Meta Ads vs Google Ads: Which Should You Start With?'
 description: 'A plain-language guide to choosing between Meta Ads and Google Ads for your first campaign, based on demand, budget and what you sell.'
 date: 2026-12-16
 category: 'Paid Ads'
