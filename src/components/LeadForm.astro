@@ -108,6 +108,7 @@ import { services, budgets, waLink } from '../data/site';
 
       const waText = `Hi Yashwant Digital Media, I just sent an enquiry.\n\nName: ${data.name}\nPhone: ${data.phone}\nEmail: ${data.email}\nService: ${data.service}\nBudget: ${data.budget}\nGoal: ${data.message || '-'}`;
 
+      let leaving = false;
       btn.disabled = true;
       label.textContent = 'Sending…';
       say('', false);
@@ -120,8 +121,17 @@ import { services, budgets, waLink } from '../data/site';
         });
         const result = await res.json().catch(() => ({}));
         if (res.ok && result.success !== false) {
-          showDone({ ok: true, leadId: result.leadId, waText });
-          window.dispatchEvent(new CustomEvent('ydm:lead', { detail: { service: data.service } }));
+          // The thank-you page shows the reference and counts the lead for analytics.
+          // If this tab cannot store it (rare private modes), stay on this page instead.
+          try {
+            sessionStorage.setItem('ydm-lead', JSON.stringify({ leadId: result.leadId, service: data.service, waText }));
+            leaving = true;
+            location.assign('/thank-you');
+            return;
+          } catch {
+            showDone({ ok: true, leadId: result.leadId, waText });
+            window.dispatchEvent(new CustomEvent('ydm:lead', { detail: { service: data.service } }));
+          }
         } else if (res.status === 400) {
           say(result.error || 'Please check your details and try again.');
         } else {
@@ -130,8 +140,11 @@ import { services, budgets, waLink } from '../data/site';
       } catch {
         showDone({ ok: false, waText });
       } finally {
-        btn.disabled = false;
-        label.textContent = 'Send enquiry';
+        // Keep the button locked while the browser opens the thank-you page.
+        if (!leaving) {
+          btn.disabled = false;
+          label.textContent = 'Send enquiry';
+        }
       }
     });
   }

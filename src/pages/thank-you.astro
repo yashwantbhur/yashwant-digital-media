@@ -1,0 +1,71 @@
+---
+// Shown after a successful enquiry. Ads platforms can count a visit to /thank-you
+// as a conversion; the lead event below also fires for GA4 / Meta Pixel (with consent).
+import Base from '../layouts/Base.astro';
+import Icon from '../components/Icon.astro';
+import { waLink } from '../data/site';
+
+const steps = [
+  { title: 'We read your enquiry', text: 'Usually within one working day, often much sooner.' },
+  { title: 'We call or WhatsApp you', text: 'A short chat to understand your goal, budget and timeline.' },
+  { title: 'You get a clear plan', text: 'What we would do, how long it takes and what it costs. No obligation.' },
+];
+---
+<Base title="Thank You | Yashwant Digital Media" description="Your enquiry has been received. We will get back to you soon." noindex>
+  <section class="relative isolate overflow-hidden">
+    <div class="hero-glow absolute inset-0 -z-10"></div>
+    <div class="grid-lines absolute inset-0 -z-10"></div>
+    <div class="container-x py-24 text-center sm:py-32">
+      <div class="mx-auto grid size-14 place-items-center rounded-full bg-accent text-accent-fg"><Icon name="check" class="size-6" /></div>
+      <h1 class="mx-auto mt-6 max-w-2xl text-4xl font-semibold sm:text-6xl">Thank you! Your enquiry is in.</h1>
+      <p class="mx-auto mt-5 max-w-md text-muted">We will get back to you soon. Want a faster reply? Send it on WhatsApp too; your details are already filled in.</p>
+      <p id="ty-ref" class="mt-4 font-mono text-sm text-accent" hidden></p>
+      <div class="mt-9 flex flex-wrap justify-center gap-3">
+        <a id="ty-wa" href={waLink()} target="_blank" rel="noopener noreferrer" data-placement="thank-you" class="btn-wa !px-6 !py-3.5"><Icon name="whatsapp" class="size-4" /> Continue on WhatsApp</a>
+        <a href="/services" class="btn-ghost !px-6 !py-3.5">Explore services <Icon name="arrow" class="size-4" /></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="container-x pb-24">
+    <p class="eyebrow text-center">What happens next</p>
+    <ol class="mx-auto mt-8 grid max-w-4xl grid-cols-1 gap-4 md:grid-cols-3">
+      {steps.map((s, i) => (
+        <li class="card p-6">
+          <span class="font-mono text-xs text-muted">0{i + 1}</span>
+          <p class="mt-4 text-lg font-semibold">{s.title}</p>
+          <p class="mt-1 text-sm leading-relaxed text-muted">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+    <p class="mt-10 text-center text-sm text-muted">Meanwhile, read our <a href="/blog" class="text-fg underline decoration-accent underline-offset-4">blog</a> or see <a href="/work" class="text-fg underline decoration-accent underline-offset-4">how we work</a>.</p>
+  </section>
+</Base>
+
+<script>
+  // The lead form leaves the reference, service and a WhatsApp message here (this tab only).
+  // Read once and removed, so a reload does not count the same lead twice.
+  let lead: { leadId?: string; service?: string; waText?: string } | null = null;
+  try {
+    lead = JSON.parse(sessionStorage.getItem('ydm-lead') ?? 'null');
+    sessionStorage.removeItem('ydm-lead');
+  } catch {
+    lead = null;
+  }
+
+  if (lead) {
+    const ref = document.getElementById('ty-ref');
+    if (ref && lead.leadId) {
+      ref.textContent = `Reference: ${lead.leadId}`;
+      ref.hidden = false;
+    }
+    const wa = document.getElementById('ty-wa') as HTMLAnchorElement | null;
+    if (wa && lead.waText) wa.href = `${wa.href.split('?')[0]}?text=${encodeURIComponent(lead.waText)}`;
+
+    // After every page script has run, so the analytics listener is ready.
+    const service = lead.service;
+    document.addEventListener('DOMContentLoaded', () => {
+      window.dispatchEvent(new CustomEvent('ydm:lead', { detail: { service } }));
+    });
+  }
+</script>

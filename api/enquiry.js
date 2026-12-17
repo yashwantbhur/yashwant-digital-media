@@ -81,31 +81,31 @@ function buildEmailHtml(lead) {
   const e = {};
   for (const k of Object.keys(lead)) e[k] = escapeHtml(lead[k]);
   const waText = encodeURIComponent(`Hi ${lead.name}, thank you for contacting Yashwant Digital Media regarding your ${lead.service} project. We reviewed your enquiry (Ref: ${lead.leadId}).`);
-  const row = (label, value, style = 'color:#ffffff;') =>
-    `<tr><td style="padding:9px 0;color:#94a3b8;width:140px;vertical-align:top;">${label}</td><td style="padding:9px 0;${style}">${value}</td></tr>`;
+  // Colours match the site's @theme in src/styles/global.css (ink, line, fg, muted, accent).
+  const row = (label, value, style = 'color:#f4f4f1;') =>
+    `<tr><td style="padding:10px 0;border-top:1px solid #26262a;color:#9a9aa1;width:130px;vertical-align:top;font-size:13px;">${label}</td><td style="padding:10px 0;border-top:1px solid #26262a;${style}">${value}</td></tr>`;
+  const empty = (v) => v || '<span style="color:#9a9aa1;">Not given</span>';
 
   return `
-  <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;max-width:600px;margin:0 auto;background-color:#0b0e14;color:#ffffff;padding:25px;border-radius:12px;border:1px solid rgba(0,242,254,0.3);">
-    <div style="border-bottom:1px solid rgba(255,255,255,0.1);padding-bottom:15px;margin-bottom:20px;">
-      <h2 style="color:#00f2fe;margin:0 0 5px 0;font-size:22px;">Yashwant Digital Media</h2>
-      <p style="color:#94a3b8;font-size:14px;margin:0;">New Client Project Lead • Reference: <strong style="color:#00f2fe;">${e.leadId}</strong></p>
-    </div>
-    <table style="width:100%;border-collapse:collapse;font-size:15px;margin-bottom:20px;">
-      ${row('Client Name:', e.name, 'color:#ffffff;font-weight:600;')}
-      ${row('Phone Number:', `<a href="tel:+${escapeHtml(lead.phoneDigits)}" style="color:#00f2fe;text-decoration:none;font-weight:bold;">${e.phone}</a>`)}
-      ${row('Email Address:', `<a href="mailto:${e.email}" style="color:#4facfe;text-decoration:none;">${e.email}</a>`)}
-      ${row('Company / Brand:', e.company)}
-      ${row('Service Required:', e.service, 'color:#25d366;font-weight:bold;')}
-      ${row('Budget Range:', e.budget)}
-      ${row('Project Message:', e.message.replace(/\n/g, '<br>'), 'color:#cbd5e1;line-height:1.5;')}
+  <div style="background-color:#0b0b0c;padding:24px 12px;">
+  <div style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;max-width:600px;margin:0 auto;background-color:#131315;color:#f4f4f1;padding:28px;border-radius:20px;border:1px solid #26262a;">
+    <p style="margin:0 0 18px 0;font-size:15px;font-weight:700;letter-spacing:-0.01em;"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background-color:#c6f432;margin-right:8px;"></span>Yashwant Digital Media</p>
+    <p style="margin:0 0 6px 0;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:12px;letter-spacing:0.08em;text-transform:uppercase;color:#c6f432;">New enquiry · ${e.leadId}</p>
+    <h1 style="margin:0 0 4px 0;font-size:24px;line-height:1.25;color:#f4f4f1;">${e.name}</h1>
+    <p style="margin:0 0 22px 0;font-size:15px;color:#9a9aa1;">wants help with <strong style="color:#f4f4f1;">${e.service}</strong></p>
+    <table style="width:100%;border-collapse:collapse;font-size:15px;">
+      ${row('Phone', `<a href="tel:+${escapeHtml(lead.phoneDigits)}" style="color:#c6f432;text-decoration:none;font-weight:600;">${e.phone}</a>`)}
+      ${row('Email', lead.email ? `<a href="mailto:${e.email}" style="color:#f4f4f1;">${e.email}</a>` : empty(''))}
+      ${row('Company', empty(e.company))}
+      ${row('Budget', empty(e.budget))}
+      ${row('Message', empty(e.message.replace(/\n/g, '<br>')), 'color:#f4f4f1;line-height:1.55;')}
     </table>
-    <div style="background:rgba(255,255,255,0.04);padding:14px;border-radius:8px;font-size:13px;color:#94a3b8;margin-top:15px;">
-      <p style="margin:0 0 5px 0;">Source Page: <span style="color:#ffffff;">${e.sourceUrl}</span></p>
-      <p style="margin:0;">Submission Time: <span style="color:#ffffff;">${e.timestamp} (IST)</span></p>
-    </div>
-    <div style="margin-top:25px;text-align:center;">
-      <a href="https://wa.me/${escapeHtml(lead.phoneDigits)}?text=${waText}" style="display:inline-block;background-color:#25d366;color:#ffffff;padding:12px 24px;border-radius:6px;text-decoration:none;font-weight:bold;font-size:14px;">Reply to Client on WhatsApp</a>
-    </div>
+    <table role="presentation" style="margin-top:24px;border-collapse:collapse;"><tr>
+      <td style="padding:0 8px 8px 0;"><a href="https://wa.me/${escapeHtml(lead.phoneDigits)}?text=${waText}" style="display:inline-block;background-color:#25d366;color:#0b0b0c;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px;">Reply on WhatsApp</a></td>
+      <td style="padding:0 0 8px 0;"><a href="tel:+${escapeHtml(lead.phoneDigits)}" style="display:inline-block;background-color:#c6f432;color:#0b0b0c;padding:12px 20px;border-radius:999px;text-decoration:none;font-weight:700;font-size:14px;">Call now</a></td>
+    </tr></table>
+    <p style="margin:20px 0 0 0;padding-top:14px;border-top:1px solid #26262a;font-size:12px;line-height:1.6;color:#9a9aa1;">Sent from ${e.sourceUrl}<br>${e.timestamp} (IST)</p>
+  </div>
   </div>`;
 }
 

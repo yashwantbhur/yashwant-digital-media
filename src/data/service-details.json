@@ -86,7 +86,25 @@
     "cta": {
       "title": "Ready to Build a Fast, High-Converting Website or Web App?",
       "text": "Tell us what you want to build. We'll provide a clear scope, timeline, and quote."
-    }
+    },
+    "faqs": [
+      {
+        "q": "How long does a website take?",
+        "a": "A business website usually takes 1 to 3 weeks, depending on the number of pages and how quickly content is ready. Apps and custom tools take longer; we share a timeline with the quote."
+      },
+      {
+        "q": "How much does a website cost?",
+        "a": "It depends on pages, features and integrations. Project budgets start from ₹15,000; we send a clear quote once we understand your goal."
+      },
+      {
+        "q": "Will I be able to update the website myself?",
+        "a": "Yes. We can set it up so you can edit text, images and blog posts yourself, and we show you how before handover."
+      },
+      {
+        "q": "Do I own the website and its code?",
+        "a": "Yes. The domain, hosting and code are in your name and stay yours, even if we stop working together."
+      }
+    ]
   },
   "meta-ads": {
     "eyebrow": "PERFORMANCE MARKETING",
@@ -226,7 +244,25 @@
     "cta": {
       "title": "Ready to Scale Your Meta Ads with Predictable ROAS?",
       "text": "Stop burning budget on unoptimized boosts. Let's build a dedicated, data-backed acquisition engine."
-    }
+    },
+    "faqs": [
+      {
+        "q": "How much should I spend on Meta Ads?",
+        "a": "It depends on your goal, city and product. Many small businesses start with a modest daily budget for testing and increase it once leads come at a good cost. Ad spend is paid directly to Meta and is separate from our fee."
+      },
+      {
+        "q": "How soon will I see results?",
+        "a": "The first leads often come within days of launch, but the first 2 to 4 weeks are a learning phase. We test creatives and audiences, then put more budget behind what works."
+      },
+      {
+        "q": "Do you make the ad creatives?",
+        "a": "Yes. We plan and produce the ad images, short videos and copy, and keep testing new versions so ads do not go stale."
+      },
+      {
+        "q": "Will the ad account be in my name?",
+        "a": "Yes. Ads run from your own Business Manager and ad account, so the data, pixel and audiences stay with you."
+      }
+    ]
   },
   "google-ads": {
     "eyebrow": "INTENT-DRIVEN SEARCH & PPC",
@@ -324,7 +360,25 @@
     "cta": {
       "title": "Want to Dominate Google Search For High-Intent Inquiries?",
       "text": "Let us set up or restructure your Google Ads account to capture ready-to-buy customers profitably."
-    }
+    },
+    "faqs": [
+      {
+        "q": "Search ads or Performance Max: which do I need?",
+        "a": "Search ads are usually the best start for service businesses because they show to people actively searching. Performance Max suits e-commerce and businesses with good conversion tracking. We recommend a mix after the audit."
+      },
+      {
+        "q": "How much budget does Google Ads need?",
+        "a": "It depends on how competitive your keywords are in your area. We estimate click costs during the audit so you know what to expect. Ad spend is paid directly to Google and is separate from our fee."
+      },
+      {
+        "q": "Do you set up conversion tracking?",
+        "a": "Yes. We set up GA4 and Google Ads conversion tracking for calls, forms and WhatsApp clicks before spending, so every rupee can be measured."
+      },
+      {
+        "q": "How often will I get reports?",
+        "a": "You get a plain-language report on leads, cost per lead and what we changed, plus a regular call to plan next steps."
+      }
+    ]
   },
   "seo": {
     "eyebrow": "ORGANIC SEARCH & AI DISCOVERY",
@@ -435,7 +489,25 @@
     "cta": {
       "title": "Ready to Dominate Organic Search and AI Engines?",
       "text": "Get a comprehensive technical SEO roadmap and keyword ranking plan for your business."
-    }
+    },
+    "faqs": [
+      {
+        "q": "How long does SEO take to show results?",
+        "a": "SEO is a long-term channel. Local and low-competition keywords can move in 2 to 3 months; competitive keywords often take 6 months or more. We show progress in rankings and traffic along the way."
+      },
+      {
+        "q": "Can you guarantee a first-page ranking?",
+        "a": "No honest agency can guarantee rankings, because Google decides them. What we do guarantee is the work: technical fixes, useful content and local SEO done properly, with clear reports."
+      },
+      {
+        "q": "What is AI search optimisation?",
+        "a": "People now get answers from ChatGPT, Gemini and Google AI Overviews. We structure your content and business details so these tools can understand and mention your business."
+      },
+      {
+        "q": "Do you handle Google Business Profile?",
+        "a": "Yes. We set up and optimise your Google Business Profile, which is often the fastest way for a local business to get calls from Google Maps."
+      }
+    ]
   },
   "social-media-marketing": {
     "eyebrow": "ORGANIC ATTENTION & BRAND RECALL",
@@ -537,7 +609,25 @@
     "cta": {
       "title": "Ready to Scale Your Brand's Social Media?",
       "text": "Get a comprehensive social media audit and content growth roadmap tailored to your industry."
-    }
+    },
+    "faqs": [
+      {
+        "q": "Which platforms do you manage?",
+        "a": "Mainly Instagram, Facebook, LinkedIn and YouTube. We pick the platforms where your customers actually spend time instead of posting everywhere."
+      },
+      {
+        "q": "How many posts per month?",
+        "a": "It depends on the plan and goal. We agree a monthly content calendar of posts, Reels and stories before we start."
+      },
+      {
+        "q": "Do you shoot videos and Reels?",
+        "a": "We script and edit Reels and short videos. Footage can come from your phone with our shot list, or we plan a shoot when needed."
+      },
+      {
+        "q": "Will social media bring me leads?",
+        "a": "Organic content builds trust and reach; leads come faster when it is combined with ads and a clear call to action like WhatsApp. We set it up to do both."
+      }
+    ]
   },
   "ecommerce-marketing": {
     "eyebrow": "STORE ARCHITECTURE & PERFORMANCE SALES",
@@ -635,7 +725,25 @@
     "cta": {
       "title": "Ready to Scale Your E-Commerce Store to the Next Level?",
       "text": "Get a comprehensive audit of your store speed, checkout conversion rate, and ad ROAS."
-    }
+    },
+    "faqs": [
+      {
+        "q": "Do you work with Shopify and WooCommerce?",
+        "a": "Yes. We build and improve stores on Shopify and WooCommerce, from setup and product pages to payments, shipping and tracking."
+      },
+      {
+        "q": "Can you run Google Shopping and catalog ads?",
+        "a": "Yes. We connect your product catalog to Google Merchant Center and Meta, then run Shopping, Performance Max and catalog ads."
+      },
+      {
+        "q": "How do you recover abandoned carts?",
+        "a": "We set up automated WhatsApp and email reminders that bring back shoppers who left items in the cart."
+      },
+      {
+        "q": "What does it cost?",
+        "a": "It depends on store size and channels. Project budgets start from ₹15,000; we send a clear quote once we understand your goal. Ad spend is paid directly to the ad platforms."
+      }
+    ]
   },
   "linkedin-marketing": {
     "eyebrow": "B2B AUTHORITY & EXECUTIVE PIPELINE",
@@ -733,7 +841,25 @@
     "cta": {
       "title": "Ready to Build Authority & Generate B2B Leads?",
       "text": "Book a discovery call with our B2B growth strategists today."
-    }
+    },
+    "faqs": [
+      {
+        "q": "Is LinkedIn right for my business?",
+        "a": "LinkedIn works best when you sell to other businesses: services, software, manufacturing, consulting and hiring. For most local consumer businesses, Meta and Google work better."
+      },
+      {
+        "q": "Do you manage personal profiles or company pages?",
+        "a": "Both. Founder and leader profiles usually get far more reach, so we focus on them and support the company page alongside."
+      },
+      {
+        "q": "Do you write the posts?",
+        "a": "Yes. We write posts in your voice from short calls or notes, and you approve them before anything goes live."
+      },
+      {
+        "q": "Do you run LinkedIn Ads?",
+        "a": "Yes, when the deal size makes sense. LinkedIn clicks cost more than other platforms, so we use precise targeting and lead forms to keep cost per lead in check."
+      }
+    ]
   },
   "ai-automation": {
     "eyebrow": "NEXT-GEN EFFICIENCY & AUTOMATION",
@@ -831,6 +957,24 @@
     "cta": {
       "title": "Ready to Automate Your Business Operations With AI?",
       "text": "Save dozens of manual hours weekly and scale your business output effortlessly."
-    }
+    },
+    "faqs": [
+      {
+        "q": "What can be automated in my business?",
+        "a": "Common examples: replying to enquiries on WhatsApp, sending leads to a sheet or CRM, follow-up messages, quotes, reports and content drafts. We start by finding repetitive work that takes the most time."
+      },
+      {
+        "q": "Which AI tools do you use?",
+        "a": "ChatGPT, Gemini and Claude, connected with automation tools and your existing apps. We pick what fits your budget and data."
+      },
+      {
+        "q": "Is my business data safe?",
+        "a": "We use your own accounts where possible, share only the data a task needs, and explain where each piece of data goes before anything goes live."
+      },
+      {
+        "q": "Do I need technical knowledge?",
+        "a": "No. We build and test the automation, then show you how it works in plain language and support you after launch."
+      }
+    ]
   }
 }

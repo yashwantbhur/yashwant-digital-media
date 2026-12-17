@@ -17,14 +17,26 @@ const extra = serviceExtras[service.slug];
 const others = services.filter((s) => s.slug !== service.slug).slice(0, 3);
 const eyebrow = d.eyebrow.toLowerCase().replace(/(^|\s|&)\S/g, (m: string) => m.toUpperCase());
 
+const faqs: { q: string; a: string }[] = d.faqs ?? [];
+
 const schema = {
   '@context': 'https://schema.org',
-  '@type': 'Service',
-  name: service.title,
-  serviceType: service.title,
-  description: d.intro,
-  areaServed: 'IN',
-  provider: { '@type': 'ProfessionalService', name: site.name, telephone: site.phone },
+  '@graph': [
+    {
+      '@type': 'Service',
+      name: service.title,
+      serviceType: service.title,
+      description: d.intro,
+      areaServed: 'IN',
+      provider: { '@type': 'ProfessionalService', name: site.name, telephone: site.phone },
+    },
+    ...(faqs.length
+      ? [{
+          '@type': 'FAQPage',
+          mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+        }]
+      : []),
+  ],
 };
 ---
 <Base title={d.metaTitle || `${service.title} | ${site.name}`} description={d.metaDescription || d.intro} schema={schema}>
@@ -97,6 +109,29 @@ const schema = {
           </li>
         ))}
       </ul>
+    </section>
+  )}
+
+  {faqs.length > 0 && (
+    <section class="container-x pb-20 sm:pb-24">
+      <div class="grid grid-cols-1 gap-12 lg:grid-cols-[1fr_1.6fr]">
+        <div class="reveal">
+          <p class="eyebrow">FAQ</p>
+          <h2 class="mt-3 text-3xl font-semibold sm:text-4xl">{service.title}: common questions.</h2>
+          <p class="mt-4 text-muted">Something else on your mind? <a href={waLink(`Hi Yashwant Digital Media, I have a question about ${service.title}.`)} target="_blank" rel="noopener noreferrer" class="text-fg underline decoration-accent underline-offset-4">Ask us on WhatsApp</a>.</p>
+        </div>
+        <div class="reveal divide-y divide-line border-y border-line">
+          {faqs.map((f) => (
+            <details class="group py-5">
+              <summary class="flex items-center justify-between gap-6 text-lg font-medium">
+                {f.q}
+                <span class="faq-plus grid size-8 shrink-0 place-items-center rounded-full border border-line transition-transform duration-300"><Icon name="plus" class="size-4" /></span>
+              </summary>
+              <p class="mt-3 max-w-2xl leading-relaxed text-muted">{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
     </section>
   )}
 
