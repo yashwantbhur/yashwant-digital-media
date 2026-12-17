@@ -3,7 +3,6 @@
 export const site = {
   name: 'Yashwant Digital Media',
   short: 'YDM',
-  tagline: 'Digital growth, built for business.',
   phone: '+918239187927',
   phoneDisplay: '+91 82391 87927',
   whatsapp: '918239187927',

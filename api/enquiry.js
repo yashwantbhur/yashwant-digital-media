@@ -44,7 +44,7 @@ function oneLine(str) {
 }
 
 function getResendKey() {
-  const key = process.env.RESEND_API_KEY || process.env.resend_api_key || process.env.EMAIL_API_KEY || '';
+  const key = process.env.RESEND_API_KEY || '';
   return key.trim();
 }
 
@@ -175,7 +175,7 @@ export default async function handler(req, res) {
     const leadId = `LEAD-${Date.now().toString(36).toUpperCase()}`;
 
     // 1. Anti-spam: honeypot and too-fast submissions get a fake success.
-    const honeypot = clean(body._gotcha, 200) || clean(body._hp, 200);
+    const honeypot = clean(body._gotcha, 200);
     // fillMs is how long the visitor spent on the form, timed by the browser itself.
     // Comparing a browser timestamp with the server clock would drop real leads
     // from anyone whose computer clock runs ahead.
